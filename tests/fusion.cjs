@@ -25,7 +25,8 @@ selectors['#indexBtn'].onclick();
 const all=(e)=>[e,...e.children.flatMap(all)];
 const anchors=all(body).filter(e=>e.tag==='a');
 const groupedIds=new Set(C.JING_HISTORY.indexGroups.flatMap(g=>g.members.map(m=>m.id)));
-const expected=C.JING_HISTORY.nodes.flatMap(n=>(n.links||[]).filter(l=>!groupedIds.has(n.id)||l.label==='Visit work')).map(l=>new URL(l.url).href);
+const groupParents=new Set(C.JING_HISTORY.indexGroups.map(g=>g.parent).filter(Boolean));
+const expected=C.JING_HISTORY.nodes.filter(n=>!groupParents.has(n.id)).flatMap(n=>groupedIds.has(n.id)?[(n.links||[]).find(l=>l.label==='Visit work')||(n.links||[]).find(l=>l.label!=='Source')].filter(Boolean):(n.links||[])).map(l=>new URL(l.url).href);
 assert.deepEqual(Array.from(anchors.map(a=>a.href)).sort(),Array.from(expected).sort());
 assert(anchors.every(a=>a.target==='_blank'&&a.rel==='noopener noreferrer'));
 assert(!all(body).some(e=>e.tag==='input'||e.tag==='button'));
@@ -33,13 +34,13 @@ assert(!all(body).some(e=>e.textContent==='curiosity'));
 console.log('PASS: works-only index, '+anchors.length+' direct canonical links; no unrelated unlinked or private entries.');
 
 const subtitles=all(body).filter(e=>e.className==='workIndexEmployment');
-assert.equal(subtitles.length,6);
-assert.equal(subtitles.filter(e=>e.textContent==='Frontend Engineer · May 2021 – Apr 2022').length,3);
+assert.equal(subtitles.length,4);
+assert.equal(subtitles.filter(e=>e.textContent==='Frontend Engineer · May 2021 – Apr 2022').length,1);
 assert(subtitles.some(e=>e.textContent==='Frontend Engineer · May 2022 – Aug 2024'));
 assert(subtitles.some(e=>e.textContent==='Frontend Engineer · Mar 2024 – Aug 2024'));
 assert(subtitles.some(e=>e.textContent==='Frontend Development Engineer · Mar 2025 – Aug 2026'));
 assert(!subtitles.some(e=>e.textContent.includes('2019')));
-console.log('PASS: six professional index subtitles, correct roles and dates; unlinked professional entry excluded.');
+console.log('PASS: four professional index subtitles, correct roles and dates; unlinked professional entry excluded.');
 
 const disabled=all(body).find(e=>e.className==='workIndexEntry workIndexUnavailable');
 assert(disabled&&find(disabled,e=>e.textContent==='活成这样子'));
@@ -48,6 +49,7 @@ assert(!all(disabled).some(e=>e.tag==='a'||e.tag==='button'));
 const indie=all(body).filter(e=>e.className==='workIndexIndependent');assert.equal(indie.length,3);assert(indie.every(e=>e.textContent==='Independently developed'));
 console.log('PASS: unavailable indie game appears as a non-interactive entry; three independent-work subtitles.');
 
+const gdGroup=all(body).find(e=>e.className==='workIndexEntry'&&find(e,c=>c.textContent==='Gaoding Design'));assert(gdGroup);assert.deepEqual(all(gdGroup).filter(e=>e.tag==='a').map(a=>a.textContent),['Image Editor ↗','Video Editor ↗']);assert(find(gdGroup,e=>e.className==='workIndexEmployment'&&e.textContent==='Frontend Engineer · May 2021 – Apr 2022'));assert(!find(gdGroup,e=>e.className==='workIndexIndependent'));
 const groupEntry=all(body).find(e=>e.className==='workIndexEntry'&&find(e,c=>c.textContent==='IELTS Learning'));
 assert(groupEntry);const groupLinks=all(groupEntry).filter(e=>e.tag==='a');
 assert.deepEqual(groupLinks.map(a=>a.textContent),['i should be studying. ↗','WordTrail ↗','Writing Slowly ↗','paraphrase radar ↗']);
@@ -56,3 +58,5 @@ for(const id of groupedIds)assert(!all(body).some(e=>e.className==='workIndexTit
 for(const [id,url] of Object.entries({vocabulary:"https://wanglu-vocabulary.netlify.app/",radar:"https://carzyjane.github.io/paraphrase-radar/",wordtrail:"https://wordtrail-ielts.netlify.app/","writing-slowly":"https://writingslowly-ielts.netlify.app/"})){assert(anchors.some(a=>a.href===url));C.__openNode(id);assert(find(body,e=>e.tag==="a"&&e.href===url));}console.log("PASS: all four learning websites in index and node details.");
 
 store['jing-history-language-v1']='zh';vm.runInContext(fs.readFileSync(path+'app.js','utf8').replace(/\}\)\(\);\s*$/, 'window.__openNode=openNode;})();'),C);selectors['#indexBtn'].onclick();const zhGroup=all(body).find(e=>e.className==='workIndexEntry'&&find(e,c=>c.textContent==='雅思学习'));assert(zhGroup);assert.deepEqual(all(zhGroup).filter(e=>e.tag==='a').map(a=>a.textContent),['王陆词汇训练室 ↗','词间奇遇 ↗','词伙慢慢来 ↗','换词雷达 ↗']);assert(find(zhGroup,e=>e.textContent==='独立开发'));console.log('PASS: one bilingual IELTS group, four named live links; individual canvas entries retained.');
+
+const zhGaoding=all(body).find(e=>e.className==='workIndexEntry'&&find(e,c=>c.textContent==='稿定设计'));assert(zhGaoding);assert.deepEqual(all(zhGaoding).filter(e=>e.tag==='a').map(a=>a.textContent),['图片编辑器 ↗','视频编辑器 ↗']);assert(find(zhGaoding,e=>e.className==='workIndexEmployment'&&e.textContent.includes('2021年5月 至 2022年4月')));console.log('PASS: one Gaoding group, bilingual editor links, one employment subtitle.');

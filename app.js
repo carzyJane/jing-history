@@ -231,21 +231,24 @@ function index(){
   const list=el('div',undefined,'workIndex');
   const groups=data.indexGroups||[], renderedGroups=new Set();
   const workById=new Map(works.map(w=>[w.node.id,w]));
-  const groupByMember=new Map(groups.flatMap(g=>g.members.map(m=>[m.id,g])));
+  const groupByMember=new Map(groups.flatMap(g=>[...g.members.map(m=>[m.id,g]),...(g.parent?[[g.parent,g]]:[])]));
   for(const {node,links} of works){
     const group=groupByMember.get(node.id);
     if(group){
       if(renderedGroups.has(group.id))continue;
       renderedGroups.add(group.id);
       const section=el('div',undefined,'workIndexEntry');
-      section.append(el('div',group.i18n?.[lang]?.title??group.title,'workIndexTitle'),el('div',tr('Independently developed'),'workIndexIndependent'));
+      section.append(el('div',group.i18n?.[lang]?.title??group.title,'workIndexTitle'));
+      const employment=workById.get(group.parent)?.node.employment;
+      if(employment?.role&&employment?.period)section.append(el('div',`${tr(employment.role)} · ${localPeriod(employment.period)}`,'workIndexEmployment'));
+      else section.append(el('div',tr('Independently developed'),'workIndexIndependent'));
       const row=el('div',undefined,'workIndexLinks');
       for(const member of group.members){
         const work=workById.get(member.id);
         if(!work||work.node.availability==='under-review')continue;
         const link=work.links.find(l=>l.label==='Visit work')||work.links.find(l=>l.label!=='Source');
         if(!link)continue;
-        const a=el('a',`${member.i18n?.[lang]?.title??nodeTitle(work.node)} ↗`);
+        const a=el('a',`${member.i18n?.[lang]?.title??(lang==='en'?member.title:undefined)??nodeTitle(work.node)} ↗`);
         a.href=link.url;a.target='_blank';a.rel='noopener noreferrer';row.append(a);
       }
       if(row.children.length){section.append(row);list.append(section)}

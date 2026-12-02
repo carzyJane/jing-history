@@ -5,12 +5,64 @@ window.JING_HISTORY = {
     {
       "id": "ielts-learning",
       "title": "IELTS Learning",
-      "i18n": {"zh": {"title": "雅思学习"}},
+      "i18n": {
+        "zh": {
+          "title": "雅思学习"
+        }
+      },
       "members": [
-        {"id": "vocabulary", "i18n": {"zh": {"title": "王陆词汇训练室"}}},
-        {"id": "wordtrail", "i18n": {"zh": {"title": "词间奇遇"}}},
-        {"id": "writing-slowly", "i18n": {"zh": {"title": "词伙慢慢来"}}},
-        {"id": "radar", "i18n": {"zh": {"title": "换词雷达"}}}
+        {
+          "id": "vocabulary",
+          "i18n": {
+            "zh": {
+              "title": "王陆词汇训练室"
+            }
+          }
+        },
+        {
+          "id": "wordtrail",
+          "i18n": {
+            "zh": {
+              "title": "词间奇遇"
+            }
+          }
+        },
+        {
+          "id": "writing-slowly",
+          "i18n": {
+            "zh": {
+              "title": "词伙慢慢来"
+            }
+          }
+        },
+        {
+          "id": "radar",
+          "i18n": {
+            "zh": {
+              "title": "换词雷达"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gaoding-projects",
+      "title": "Gaoding Design",
+      "i18n": {
+        "zh": {
+          "title": "稿定设计"
+        }
+      },
+      "parent": "gaoding",
+      "members": [
+        {
+          "id": "gaoding-image",
+          "title": "Image Editor"
+        },
+        {
+          "id": "gaoding-video",
+          "title": "Video Editor"
+        }
       ]
     }
   ],

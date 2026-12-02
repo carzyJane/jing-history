@@ -1,3 +1,7 @@
+# 3.12 — Gaoding index group
+
+- Consolidate the two Gaoding editors into one professional index entry, with one employment subtitle and localized links. Canvas nodes and URLs unchanged.
+
 # 3.11 — IELTS index group
 
 - Group the four IELTS learning sites under one bilingual index entry with four named live links. Individual nodes and source links remain in their details.

@@ -15,7 +15,16 @@ function leaves(n,seen=new Set()){if(!n||seen.has(n.id))return [];seen.add(n.id)
 function matchedRecipes(n){const ids=new Set(leaves(n).map(q=>q.id));return (data.recipes||[]).filter(r=>r.ingredients.every(id=>ids.has(id))).map(r=>lookup(r.result)).filter(q=>q&&!ids.has(q.id))}
 function owner(id){let next=id;const seen=new Set();while(!seen.has(next)){seen.add(next);const parent=nodes.find(n=>n.kind==='fusion'&&n.members.includes(next));if(!parent)return next;next=parent.id}return id}
 function candidate(n){if(!n||n.shared)return null;return visibleNodes().filter(q=>q.id!==n.id&&!q.shared).map(q=>({q,d:dist(screen(n.x,n.y),{x:q.sx,y:q.sy})})).filter(v=>v.d<=72).sort((a,b)=>a.d-b.d)[0]?.q||null}
-function init(n){n.phase=hash(n.id)*Math.PI*2;n.seed=hash(n.id+'speed');n.energy=0;n.px=n.x;n.py=n.y;n.sx=0;n.sy=0}nodes.forEach(init);
+function init(n){
+  n.phase=hash(n.id)*Math.PI*2;
+  n.seed=hash(n.id+'speed');
+  const rawSize=.82+hash(n.id+'size')*.42;
+  const kindBias=n.kind==='origin'?1.16:n.kind==='fusion'?1.10:n.kind==='artifact'?1.02:n.kind==='intention'?1.00:n.kind==='question'?.94:.98;
+  n.sizeFactor=clamp(rawSize*kindBias,.86,1.34);
+  n.pulseSpeed=.18+n.sizeFactor*.19+hash(n.id+'tempo')*.06;
+  n.pulseDepth=.045+n.sizeFactor*.025;
+  n.energy=0;n.px=n.x;n.py=n.y;n.sx=0;n.sy=0
+}nodes.forEach(init);
 function save(){try{localStorage.setItem(key,JSON.stringify({positions:Object.fromEntries(nodes.filter(n=>!n.shared).map(n=>[n.id,{x:n.x,y:n.y}])),fragments:nodes.filter(n=>n.kind==='fragment'&&!n.shared).map(({id,kind,title,text,author,parent,x,y,links,submitted})=>({id,kind,title,text,author,parent,x,y,links,submitted})),clusters:nodes.filter(n=>n.kind==='fusion').map(({id,kind,title,text,members,x,y})=>({id,kind,title,text,members,x,y})),edges:privateEdges}))}catch{notify('Browser storage is unavailable.')}}
 function snapshot(){undoStack.push({nodes:structuredClone(nodes),edges:structuredClone(privateEdges)});if(undoStack.length>30)undoStack.shift();$('#undo').disabled=false}
 function undo(){if(merging)merging=null;const s=undoStack.pop();if(!s)return;nodes=s.nodes;privateEdges=s.edges;selected=null;hover=null;labelNode=null;label.style.opacity='0';closePanel();save();$('#undo').disabled=!undoStack.length;notify('Undone')}
@@ -65,14 +74,15 @@ function draw(now){
   for(const n of visible){
     const focused=active?.id===n.id||nearMerge?.id===n.id||(nearMerge&&gesture?.id===n.id);
     n.energy=mix(n.energy,focused?1:0,quiet?1:1-Math.pow(.91,dt));
-    const breathe=quiet?.5:.5+.5*Math.sin(t*(.37+n.seed*.16)+n.phase);
+    const pulse=quiet?.5:.5+.5*Math.sin(t*n.pulseSpeed+n.phase);
     const scale=clamp(Math.sqrt(cam.z/fitZoom),.52,1.42);
     const clusterScale=n.kind==='fusion'?Math.min(2.15,Math.sqrt(leaves(n).length)):1;
     const birth=n.born?clamp((now-n.born)/420,0,1):1;
-    const radius=(n.kind==='origin'?176:163)*(1+.06*breathe+.43*n.energy)*scale*(W<=700?.82:1)*clusterScale*(.83+.17*birth);
+    const baseRadius=(n.kind==='origin'?176:163)*n.sizeFactor;
+    const radius=baseRadius*(1+n.pulseDepth*pulse+.43*n.energy)*scale*(W<=700?.82:1)*clusterScale*(.83+.17*birth);
     if(n.sx+radius<0||n.sx-radius>W||n.sy+radius<0||n.sy-radius>H)continue;
     const fusing=merging&&(n===merging.a||n===merging.b);
-    ctx.globalAlpha=clamp(.87+.08*breathe+.05*n.energy,0,1)*(fusing?1-.40*clamp((now-merging.start)/480,0,1):1);
+    ctx.globalAlpha=clamp(.84+.09*pulse+.05*n.energy,0,1)*(fusing?1-.40*clamp((now-merging.start)/480,0,1):1);
     ctx.drawImage(glow,n.sx-radius,n.sy-radius,radius*2,radius*2);
   }
   if(nearMerge){const n=lookup(gesture.id);ctx.globalAlpha=.20;ctx.lineWidth=1;ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(n.sx,n.sy);ctx.lineTo(nearMerge.sx,nearMerge.sy);ctx.stroke()}
@@ -146,5 +156,5 @@ function index(){
 function form(parent){parent=lookup(parent)?.id||'origin';selected=parent;show();body.append(el('div','A NEW BRANCH','meta'),el('h1','what if?'));let f=el('form');function field(label,max,area=false){let l=el('label',label),i=el(area?'textarea':'input');i.maxLength=max;l.append(i);f.append(l);return i}let title=field('Your thought',80),text=field('A little more (optional)',500,true),author=field('Name (optional)',40),url=field('Link (optional)',500);title.required=true;let b=el('button','plant a fragment +','panelAction');b.type='submit';f.append(b);f.addEventListener('submit',e=>{e.preventDefault();let t=title.value.trim(),u=url.value.trim();if(!t)return;if(u&&!safeURL(u)){notify('Use an http or https link.');return}snapshot();let p=lookup(parent)||lookup('origin'),id='private-'+(crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));let n={id,kind:'fragment',title:t,text:text.value.trim(),author:author.value.trim(),parent:p.id,x:p.x+200+Math.random()*140,y:p.y+140+Math.random()*120,links:u?[{label:'Visit',url:u}]:[]};init(n);nodes.push(n);save();openNode(id,true);notify('A fragment of your own.')});body.append(f,el('p','Private until you choose to share.'))}
 async function submit(n){try{let r=await fetch('/api/fragments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:n.title,text:n.text||'',author:n.author||'',parent:n.parent,url:n.links?.[0]?.url||''})});if(!r.ok)throw Error();n.submitted=true;save();openNode(n.id);notify('Submitted for review.')}catch{notify('Could not submit. Your local fragment is safe.')}}
 $('#home').onclick=()=>{closePanel();cancelMotion();target=fit()};$('#reset').onclick=()=>{closePanel();cancelMotion();target=fit()};$('#indexBtn').onclick=index;$('#plant').onclick=()=>form(selected||'origin');$('#close').onclick=closePanel;$('#undo').onclick=undo;document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});$('#hint')?.remove();
-if(!window.JING_STATIC_HOST&&location.protocol!=='file:')fetch('/api/fragments').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(!Array.isArray(d.fragments))return;api=true;for(const n of d.fragments){if(n&&typeof n.id==='string'&&typeof n.title==='string'&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&!lookup(n.id)){init(n);nodes.push(n)}}}).catch(()=>{});
+if(location.protocol!=='file:')fetch('/api/fragments').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(!Array.isArray(d.fragments))return;api=true;for(const n of d.fragments){if(n&&typeof n.id==='string'&&typeof n.title==='string'&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&!lookup(n.id)){init(n);nodes.push(n)}}}).catch(()=>{});
 })();

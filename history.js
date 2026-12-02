@@ -8,7 +8,13 @@ window.JING_HISTORY = {
       "title": "jing.",
       "x": 0,
       "y": 0,
-      "text": "An unfinished human."
+      "text": "An unfinished human.",
+      "i18n": {
+        "zh": {
+          "title": "jing.",
+          "text": "一个尚未完成的人。"
+        }
+      }
     },
     {
       "id": "curiosity",
@@ -16,7 +22,13 @@ window.JING_HISTORY = {
       "title": "curiosity",
       "x": -345,
       "y": -195,
-      "text": "What if?"
+      "text": "What if?",
+      "i18n": {
+        "zh": {
+          "title": "好奇心",
+          "text": "如果……会怎样？"
+        }
+      }
     },
     {
       "id": "imagination",
@@ -24,7 +36,13 @@ window.JING_HISTORY = {
       "title": "imagination",
       "x": 300,
       "y": -205,
-      "text": "Why not?"
+      "text": "Why not?",
+      "i18n": {
+        "zh": {
+          "title": "想象力",
+          "text": "为什么不呢？"
+        }
+      }
     },
     {
       "id": "ambition",
@@ -32,7 +50,13 @@ window.JING_HISTORY = {
       "title": "ambition",
       "x": -485,
       "y": 210,
-      "text": "How far can I go?"
+      "text": "How far can I go?",
+      "i18n": {
+        "zh": {
+          "title": "野心",
+          "text": "我能走多远？"
+        }
+      }
     },
     {
       "id": "vocabulary",
@@ -53,7 +77,14 @@ window.JING_HISTORY = {
           "label": "Source",
           "url": "https://github.com/carzyJane/i-should-be-studying"
         }
-      ]
+      ],
+      "i18n": {
+        "zh": {
+          "title": "i should be studying.",
+          "text": "用于单词识别、听写和拼写的词汇练习工具。"
+        }
+      },
+      "independent": true
     },
     {
       "id": "radar",
@@ -70,7 +101,14 @@ window.JING_HISTORY = {
           "label": "Source",
           "url": "https://github.com/carzyJane/paraphrase-radar"
         }
-      ]
+      ],
+      "i18n": {
+        "zh": {
+          "title": "paraphrase radar",
+          "text": "一项个人语言学习实验。"
+        }
+      },
+      "independent": true
     },
     {
       "id": "history",
@@ -82,7 +120,14 @@ window.JING_HISTORY = {
       "date": "2026",
       "text": "JING HISTORY. A space for curiosity, imagination and ambition.",
       "visual": "history",
-      "links": []
+      "links": [],
+      "i18n": {
+        "zh": {
+          "title": "这里。",
+          "text": "JING HISTORY。一个关于好奇心、想象力与野心的空间。"
+        }
+      },
+      "independent": true
     },
     {
       "id": "unmade",
@@ -90,7 +135,13 @@ window.JING_HISTORY = {
       "title": "what doesn't exist yet?",
       "x": 85,
       "y": 370,
-      "text": "An open question."
+      "text": "An open question.",
+      "i18n": {
+        "zh": {
+          "title": "还有什么尚不存在？",
+          "text": "一个开放的问题。"
+        }
+      }
     },
     {
       "id": "elsewhere",
@@ -98,7 +149,13 @@ window.JING_HISTORY = {
       "title": "elsewhere…",
       "x": -795,
       "y": 325,
-      "text": "Not every path is written."
+      "text": "Not every path is written.",
+      "i18n": {
+        "zh": {
+          "title": "别处……",
+          "text": "并非所有道路都已写好。"
+        }
+      }
     },
     {
       "id": "next",
@@ -106,7 +163,13 @@ window.JING_HISTORY = {
       "title": "…",
       "x": 950,
       "y": 320,
-      "text": "There is no final version."
+      "text": "There is no final version.",
+      "i18n": {
+        "zh": {
+          "title": "…",
+          "text": "没有最终版本。"
+        }
+      }
     },
     {
       "id": "visual-editors",
@@ -114,7 +177,13 @@ window.JING_HISTORY = {
       "title": "visual editors",
       "x": -1110,
       "y": -350,
-      "text": "A professional thread connecting image, video, collaborative design and AI-native content editors."
+      "text": "A professional thread connecting image, video, collaborative design and AI-native content editors.",
+      "i18n": {
+        "zh": {
+          "title": "可视化编辑器",
+          "text": "贯穿图片、视频、协同设计与 AI 原生内容编辑器的职业经历。"
+        }
+      }
     },
     {
       "id": "motion",
@@ -123,7 +192,13 @@ window.JING_HISTORY = {
       "x": -1450,
       "y": -470,
       "text": "At JSDesign, I profiled and optimised SVG rendering, improving GIF animation from approximately 5 to 60 FPS.",
-      "date": "2022–2024"
+      "date": "2022–2024",
+      "i18n": {
+        "zh": {
+          "title": "让事物动起来",
+          "text": "在即时设计，我通过性能分析优化 SVG 渲染，将 GIF 动画帧率从约 5 FPS 提升至 60 FPS。"
+        }
+      }
     },
     {
       "id": "whiteboard",
@@ -132,7 +207,13 @@ window.JING_HISTORY = {
       "x": -1060,
       "y": -690,
       "text": "At JSDesign, I developed whiteboard and multi-mode tools: connectors, control points, drawing and node search.",
-      "date": "2022–2024"
+      "date": "2022–2024",
+      "i18n": {
+        "zh": {
+          "title": "在画布上思考",
+          "text": "在即时设计，我开发白板和多模式工具，包括连接线、控制点、绘画和节点查找。"
+        }
+      }
     },
     {
       "id": "prototypes",
@@ -141,7 +222,13 @@ window.JING_HISTORY = {
       "x": -1460,
       "y": -850,
       "text": "Built 47+ independent editor widgets for interactive UI prototyping at JSDesign.",
-      "date": "2022–2024"
+      "date": "2022–2024",
+      "i18n": {
+        "zh": {
+          "title": "47+ 原型组件",
+          "text": "在即时设计开发了 47+ 个独立编辑器组件，用于交互式 UI 原型设计。"
+        }
+      }
     },
     {
       "id": "ai-web",
@@ -161,6 +248,12 @@ window.JING_HISTORY = {
       "employment": {
         "role": "Frontend Engineer",
         "period": "Mar 2024 – Aug 2024"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Wegic.ai",
+          "text": "AI 建站工具。我参与了高保真 UI 区块、动画、生成组件的持久化与动态加载，以及样式隔离。"
+        }
       }
     },
     {
@@ -185,6 +278,12 @@ window.JING_HISTORY = {
       "employment": {
         "role": "Frontend Development Engineer",
         "period": "Mar 2025 – Aug 2026"
+      },
+      "i18n": {
+        "zh": {
+          "title": "Pi",
+          "text": "AI 驱动的演示文稿与文档编辑器。我开发了块编辑、自适应列表、卡片和金字塔、连接线、拼图、图层管理以及移动端预览。"
+        }
       }
     },
     {
@@ -194,7 +293,13 @@ window.JING_HISTORY = {
       "x": 670,
       "y": 410,
       "text": "Learning English, and making tools to help the process.",
-      "draft": true
+      "draft": true,
+      "i18n": {
+        "zh": {
+          "title": "另一种语言",
+          "text": "学习英语，并创造工具帮助自己学习。"
+        }
+      }
     },
     {
       "id": "wordtrail",
@@ -203,7 +308,14 @@ window.JING_HISTORY = {
       "x": 1050,
       "y": 650,
       "text": "A personal reading-tool project. Public link not yet supplied.",
-      "draft": true
+      "draft": true,
+      "i18n": {
+        "zh": {
+          "title": "wordtrail",
+          "text": "个人阅读工具项目，公开链接尚未提供。"
+        }
+      },
+      "independent": true
     },
     {
       "id": "training",
@@ -212,7 +324,13 @@ window.JING_HISTORY = {
       "x": -520,
       "y": 650,
       "text": "Strength training.",
-      "draft": false
+      "draft": false,
+      "i18n": {
+        "zh": {
+          "title": "健身",
+          "text": "力量训练。"
+        }
+      }
     },
     {
       "id": "journeys",
@@ -221,7 +339,13 @@ window.JING_HISTORY = {
       "x": -1110,
       "y": 650,
       "text": "Travel and living in new places.",
-      "draft": true
+      "draft": true,
+      "i18n": {
+        "zh": {
+          "title": "去往别处",
+          "text": "旅行，在陌生的地方生活。"
+        }
+      }
     },
     {
       "id": "cinema",
@@ -230,7 +354,13 @@ window.JING_HISTORY = {
       "x": -1400,
       "y": 300,
       "text": "Watching films.",
-      "draft": false
+      "draft": false,
+      "i18n": {
+        "zh": {
+          "title": "电影",
+          "text": "看电影。"
+        }
+      }
     },
     {
       "id": "unwritten-life",
@@ -239,7 +369,13 @@ window.JING_HISTORY = {
       "x": -1050,
       "y": 1030,
       "text": "A question without a predetermined medium.",
-      "draft": true
+      "draft": true,
+      "i18n": {
+        "zh": {
+          "title": "我还能创造什么？",
+          "text": "一个不预设表达媒介的问题。"
+        }
+      }
     },
     {
       "id": "coding",
@@ -247,7 +383,13 @@ window.JING_HISTORY = {
       "title": "code",
       "x": -850,
       "y": 480,
-      "text": "A medium for making ideas tangible."
+      "text": "A medium for making ideas tangible.",
+      "i18n": {
+        "zh": {
+          "title": "代码",
+          "text": "让想法成为现实的一种媒介。"
+        }
+      }
     },
     {
       "id": "powerlifting",
@@ -256,7 +398,13 @@ window.JING_HISTORY = {
       "x": -200,
       "y": 920,
       "text": "My first powerlifting competition.",
-      "date": "2025"
+      "date": "2025",
+      "i18n": {
+        "zh": {
+          "title": "力量举",
+          "text": "我的第一次力量举比赛。"
+        }
+      }
     },
     {
       "id": "horror",
@@ -264,7 +412,13 @@ window.JING_HISTORY = {
       "title": "horror",
       "x": -1200,
       "y": 20,
-      "text": "Horror films."
+      "text": "Horror films.",
+      "i18n": {
+        "zh": {
+          "title": "恐怖片",
+          "text": "恐怖电影。"
+        }
+      }
     },
     {
       "id": "fire-city",
@@ -274,9 +428,16 @@ window.JING_HISTORY = {
       "y": 1040,
       "text": "An independent game combining fitness, life and code. Designed, illustrated, developed and launched in 14 days; reached 10,000 players within two months, according to my CV.",
       "links": [],
-      "linkPending": true,
       "subtitle": "Live Like This / Independent game",
-      "date": "2026.08"
+      "date": "2026.08",
+      "i18n": {
+        "zh": {
+          "title": "活成这样子",
+          "text": "结合健身、生活与代码的独立游戏。根据我的简历，游戏在 14 天内完成设计、绘制、开发并上线，两个月内获得 10,000 名玩家。"
+        }
+      },
+      "availability": "under-review",
+      "independent": true
     },
     {
       "id": "subway-game",
@@ -291,7 +452,14 @@ window.JING_HISTORY = {
           "url": "https://www.taptap.cn/app/887892"
         }
       ],
-      "draft": true
+      "draft": true,
+      "i18n": {
+        "zh": {
+          "title": "末日地铁",
+          "text": "由恐怖电影与代码碰撞而生的游戏。"
+        }
+      },
+      "independent": true
     },
     {
       "id": "work",
@@ -300,7 +468,13 @@ window.JING_HISTORY = {
       "x": -460,
       "y": -500,
       "text": "A history of making with others. Four employers, multiple creative tools.",
-      "date": "2019–2026"
+      "date": "2019–2026",
+      "i18n": {
+        "zh": {
+          "title": "工作生涯",
+          "text": "与他人共同创造的历史。四家雇主，多种创作工具。"
+        }
+      }
     },
     {
       "id": "wonders",
@@ -313,6 +487,12 @@ window.JING_HISTORY = {
       "employment": {
         "role": "Frontend Engineer",
         "period": "Jul 2019 – Apr 2021"
+      },
+      "i18n": {
+        "zh": {
+          "title": "万达信息",
+          "text": "职业生涯的第一章：与后端工程师合作开发 Web 和移动端应用功能。"
+        }
       }
     },
     {
@@ -332,6 +512,12 @@ window.JING_HISTORY = {
       "employment": {
         "role": "Frontend Engineer",
         "period": "May 2021 – Apr 2022"
+      },
+      "i18n": {
+        "zh": {
+          "title": "稿定设计",
+          "text": "浏览器中的图片与视频编辑，从媒体解码到交互式图层管理。"
+        }
       }
     },
     {
@@ -352,6 +538,12 @@ window.JING_HISTORY = {
       "employment": {
         "role": "Frontend Engineer",
         "period": "May 2021 – Apr 2022"
+      },
+      "i18n": {
+        "zh": {
+          "title": "图片编辑器",
+          "text": "使用 libheif.js 解码 HEIC 图片，开发递归图层管理、拖拽、选择和重叠检测，并重构 Vue 3 组件。"
+        }
       }
     },
     {
@@ -372,6 +564,12 @@ window.JING_HISTORY = {
       "employment": {
         "role": "Frontend Engineer",
         "period": "May 2021 – Apr 2022"
+      },
+      "i18n": {
+        "zh": {
+          "title": "视频编辑器",
+          "text": "MP4 关键帧解析，以及基于 XPlayer 的动画和滤镜渲染。"
+        }
       }
     },
     {
@@ -392,6 +590,12 @@ window.JING_HISTORY = {
       "employment": {
         "role": "Frontend Engineer",
         "period": "May 2022 – Aug 2024"
+      },
+      "i18n": {
+        "zh": {
+          "title": "即时设计 JSDesign",
+          "text": "在线协同 UI 设计编辑器。我参与白板、多模式交互、47+ 原型组件、SVG/GIF 性能优化和国际支付接入。"
+        }
       }
     },
     {
@@ -401,7 +605,13 @@ window.JING_HISTORY = {
       "x": -70,
       "y": -1390,
       "text": "Frontend development for Pi, an AI-powered presentation and document editor.",
-      "date": "2025.03–2026.08"
+      "date": "2025.03–2026.08",
+      "i18n": {
+        "zh": {
+          "title": "Ziyouliangji",
+          "text": "为 AI 驱动的演示文稿与文档编辑器 Pi 进行前端开发。"
+        }
+      }
     },
     {
       "id": "pose",
@@ -413,7 +623,14 @@ window.JING_HISTORY = {
       "date": "2023.08–2024.03",
       "subtitle": "Independent project",
       "links": [],
-      "linkPending": true
+      "linkPending": true,
+      "i18n": {
+        "zh": {
+          "title": "AI Fitness",
+          "text": "独立人体姿态可视化项目：使用 Canvas/SVG 展示骨架、关节点、运动轨迹和交互式训练反馈。"
+        }
+      },
+      "independent": true
     },
     {
       "id": "game-expo",
@@ -421,7 +638,13 @@ window.JING_HISTORY = {
       "title": "game expo",
       "x": -825,
       "y": 1300,
-      "text": "I took my independently created game to a game exhibition."
+      "text": "I took my independently created game to a game exhibition.",
+      "i18n": {
+        "zh": {
+          "title": "游戏展",
+          "text": "我带着自己独立创作的游戏参加了游戏展。"
+        }
+      }
     }
   ],
   "edges": [

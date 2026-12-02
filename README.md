@@ -12,6 +12,8 @@ A living, interactive history of the things I have made, the things that have sh
 
 ## Explore
 
+On your first visit, Ditan appears as a small glowing cat and offers a skippable, bilingual dialogue. Select `ditan` in the header to replay it.
+
 - Drag to wander; scroll or pinch to approach.
 - Hover over a light to reveal its name. Select it to discover its story.
 - Bring lights together to uncover a real creation or name a new possibility.
@@ -32,7 +34,7 @@ The application uses Canvas 2D, cached light textures, native pointer events and
 
 ## Keep growing
 
-The canonical catalog lives in `history.js`. Add a node, an optional relation and a real URL; the canvas and works index update automatically. See [maintenance](docs/MAINTENANCE.md) for examples and deployment instructions.
+The canonical catalog lives in `history.js`. Add a node, an optional relation and a real URL; the canvas and works index update automatically. Works without employment metadata are credited as independently developed. To retain an unavailable work in the index without an active link, set `availability: "under-review"`; remove that flag and add a valid URL when it returns. See [maintenance](docs/MAINTENANCE.md) for examples and deployment instructions.
 
 ```sh
 node tests/catalog.cjs
@@ -47,3 +49,7 @@ Visitor fragments and fusions are local to the browser on the static site. Cross
 ## Contact
 
 [yijingluoxuan@gmail.com](mailto:yijingluoxuan@gmail.com)
+
+## Language
+
+The complete website follows the browser’s preferred supported language (English or Simplified Chinese), with English as fallback. Select EN, 中文 or Auto in the header; this also controls Ditan. New nodes can include `i18n.zh.title` and `i18n.zh.text` in `history.js`. Missing translations fall back to the canonical content. Visitor-authored text, product names and URLs are preserved.

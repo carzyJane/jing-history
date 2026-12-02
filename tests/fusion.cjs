@@ -18,7 +18,7 @@ C.__openNode('vocabulary');assert.equal(find(body,e=>e.tag==='a'&&e.textContent=
 vm.runInContext(fs.readFileSync(path+'app.js','utf8').replace(/\}\)\(\);\s*$/, 'window.__openNode=openNode;})();'),C);frame(10);C.__openNode(state().clusters[0].id);assert.equal(find(body,e=>e.placeholder==='What could these become together?').value,'Build something to understand it.');
 console.log('PASS: drag proximity + animated merge completion, naming/note, split/undo, work link, reload persistence. Mock canvas/DOM only.');
 // Restore known and unknown recipe combinations and inspect the actual rendered panels.
-const savedState=state();savedState.clusters=[{id:'fusion-fitness',kind:'fusion',title:'活成这样子',text:'',members:['training','coding'],x:0,y:0}];store['jing-history-v2.6']=JSON.stringify(savedState);vm.runInContext(fs.readFileSync(path+'app.js','utf8').replace(/\}\)\(\);\s*$/, 'window.__openNode=openNode;})();'),C);frame(10);C.__openNode(state().clusters[0].id);assert(find(body,e=>e.textContent==='A real creation'));assert(find(body,e=>e.textContent==='An independent game combining fitness, life and code. Designed, illustrated, developed and launched in 14 days; reached 10,000 players within two months, according to my CV.'));assert(find(body,e=>e.textContent==='Link to be added.'));
+const savedState=state();savedState.clusters=[{id:'fusion-fitness',kind:'fusion',title:'活成这样子',text:'',members:['training','coding'],x:0,y:0}];store['jing-history-v2.6']=JSON.stringify(savedState);vm.runInContext(fs.readFileSync(path+'app.js','utf8').replace(/\}\)\(\);\s*$/, 'window.__openNode=openNode;})();'),C);frame(10);C.__openNode(state().clusters[0].id);assert(find(body,e=>e.textContent==='A real creation'));assert(find(body,e=>e.textContent==='An independent game combining fitness, life and code. Designed, illustrated, developed and launched in 14 days; reached 10,000 players within two months, according to my CV.'));assert(find(body,e=>e.textContent==='Temporarily taken down for review.'));
 savedState.clusters=[{id:'fusion-horror',kind:'fusion',title:'末日地铁',text:'',members:['horror','coding'],x:0,y:0}];store['jing-history-v2.6']=JSON.stringify(savedState);vm.runInContext(fs.readFileSync(path+'app.js','utf8').replace(/\}\)\(\);\s*$/, 'window.__openNode=openNode;})();'),C);frame(10);C.__openNode(state().clusters[0].id);assert(find(body,e=>e.textContent==='A game born from horror films and coding.'));assert.equal(find(body,e=>e.tag==='a'&&e.href==='https://www.taptap.cn/app/887892').href,'https://www.taptap.cn/app/887892');C.__openNode('subway-game');assert(find(body,e=>e.tag==='a'&&e.href==='https://www.taptap.cn/app/887892'));console.log('PASS: both known recipes; TapTap link accessible from fusion and artifact.');
 
 selectors['#indexBtn'].onclick();
@@ -28,8 +28,8 @@ const expected=C.JING_HISTORY.nodes.flatMap(n=>n.links||[]).map(l=>new URL(l.url
 assert.deepEqual(Array.from(anchors.map(a=>a.href)).sort(),Array.from(expected).sort());
 assert(anchors.every(a=>a.target==='_blank'&&a.rel==='noopener noreferrer'));
 assert(!all(body).some(e=>e.tag==='input'||e.tag==='button'));
-assert(!all(body).some(e=>e.textContent==='curiosity'||e.textContent==='活成这样子'));
-console.log('PASS: works-only index, '+anchors.length+' direct canonical links; no unlinked or private entries.');
+assert(!all(body).some(e=>e.textContent==='curiosity'));
+console.log('PASS: works-only index, '+anchors.length+' direct canonical links; no unrelated unlinked or private entries.');
 
 const subtitles=all(body).filter(e=>e.className==='workIndexEmployment');
 assert.equal(subtitles.length,6);
@@ -38,4 +38,11 @@ assert(subtitles.some(e=>e.textContent==='Frontend Engineer · May 2022 – Aug 
 assert(subtitles.some(e=>e.textContent==='Frontend Engineer · Mar 2024 – Aug 2024'));
 assert(subtitles.some(e=>e.textContent==='Frontend Development Engineer · Mar 2025 – Aug 2026'));
 assert(!subtitles.some(e=>e.textContent.includes('2019')));
-console.log('PASS: six professional index subtitles, correct roles and dates; unlinked entry excluded.');
+console.log('PASS: six professional index subtitles, correct roles and dates; unlinked professional entry excluded.');
+
+const disabled=all(body).find(e=>e.className==='workIndexEntry workIndexUnavailable');
+assert(disabled&&find(disabled,e=>e.textContent==='活成这样子'));
+assert(find(disabled,e=>e.textContent==='Temporarily taken down for review.'));
+assert(!all(disabled).some(e=>e.tag==='a'||e.tag==='button'));
+const indie=all(body).filter(e=>e.className==='workIndexIndependent');assert.equal(indie.length,4);assert(indie.every(e=>e.textContent==='Independently developed'));
+console.log('PASS: unavailable indie game appears as a non-interactive entry; four independent-work subtitles.');

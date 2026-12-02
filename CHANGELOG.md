@@ -1,3 +1,15 @@
+# 3.9 — Ditan light
+
+- White filled cat silhouette with softly blurred edges and a breathing diffuse halo.
+- No changes to dialogue, canvas, translations or work index.
+
+# v3.6.0 — Ditan
+
+- First-visit branching game dialogue with a glowing cat silhouette.
+- Chinese and English; skip and replay; keyboard and reduced-motion support.
+- Includes v3.5 independent light pulses.
+- No changes to the work catalog or fusion rules.
+
 # Changelog
 
 ## 3.4.0 — initial release candidate
@@ -10,3 +22,14 @@
 - Dependency-free static build and automated GitHub Pages workflow.
 
 Public multiplayer, external-link verification and actual production deployment remain outside this release candidate.
+
+## 3.7.0
+
+- Site-wide English and Simplified Chinese localization, automatic browser-language detection, shared Ditan language setting, and persistent manual override.
+- Preserve canonical project data, URLs, visitor content and existing visual interactions.
+
+## 3.8.0
+
+- Include Live Like This (活成这样子) as a disabled index entry, temporarily taken down for review.
+- Credit independent creations in the index; preserve professional roles and dates.
+- Localize availability and independent credits in English and Simplified Chinese.

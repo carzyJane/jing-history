@@ -81,3 +81,42 @@ footer .contactEmail{pointer-events:auto;font:400 11px/1.5 var(--sans);color:#96
 footer .contactEmail:hover,footer .contactEmail:focus-visible{color:#fff}
 footer .actions{margin-left:auto}
 @media(max-width:600px){footer .contactEmail{font-size:10px}footer .actions{gap:12px}}
+
+
+/* Ditan: a minimal game dialogue, independent of the canvas renderer. */
+.headerLinks{display:flex;align-items:center;gap:24px}
+#ditanReplay{font-size:11px;letter-spacing:.08em;color:#858585}
+#ditanReplay:hover,#ditanReplay:focus-visible{color:#fff}
+#ditanIntro[hidden]{display:none}
+#ditanIntro{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:28px clamp(22px,7vw,110px) max(48px,calc(env(safe-area-inset-bottom) + 28px));background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.94) 16%,rgba(0,0,0,.60) 44%,rgba(0,0,0,.12) 100%);animation:ditanEnter .65s ease-out;overflow-y:auto;overscroll-behavior:contain}
+.ditanStage{width:min(890px,100%);display:grid;grid-template-columns:190px minmax(0,1fr);gap:36px;align-items:end;margin:auto auto 0}
+.ditanCat{display:block;width:100%;height:auto;overflow:visible;margin-bottom:8px;transform-origin:50% 92%;animation:ditanBreathe 6.7s ease-in-out infinite}
+.ditanGlow{animation:ditanLight 6.7s ease-in-out infinite}
+.ditanDialogue{min-width:0;padding:17px 0 12px;border-top:1px solid #444;background:transparent}
+.ditanTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#ditanName{font:400 25px/1.2 var(--serif);color:#eee;letter-spacing:.01em}
+.ditanControls{display:flex;gap:20px;align-items:center}
+.ditanControls button{font:400 11px/1.3 var(--sans);color:#999;padding:7px 0;letter-spacing:.04em}
+#ditanLine{font:400 clamp(20px,2.5vw,30px)/1.55 var(--serif);color:#efefef;white-space:pre-line;min-height:3.1em;margin:20px 0 12px;overflow-wrap:anywhere}
+#ditanIntro[data-lang="zh"] #ditanLine{font-family:var(--sans);font-size:clamp(17px,2vw,24px);line-height:1.65;font-weight:400;letter-spacing:.02em;min-height:3.3em}
+#ditanChoices{display:flex;flex-wrap:wrap;gap:8px 22px;min-height:44px;align-items:center}
+#ditanChoices button{font:400 13px/1.5 var(--sans);color:#b5b5b5;border-bottom:1px solid #404040;text-align:left;padding:8px 0;min-height:38px;transition:color .2s,border-color .2s}
+#ditanChoices button:hover,#ditanChoices button:focus-visible{color:#fff;border-color:#eee}
+#ditanChoices button::before{content:'›';color:#777;margin-right:8px}
+#ditanChoices button:hover::before{color:#fff}
+@keyframes ditanEnter{from{opacity:0}to{opacity:1}}
+@keyframes ditanBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.015)}}
+@keyframes ditanLight{0%,100%{opacity:.64}50%{opacity:1}}
+.ditanDialogue .ditanReveal{animation:ditanEnter .48s ease-out}
+@media(max-width:600px){.headerLinks{gap:16px}#ditanIntro{padding:16px 24px max(24px,calc(env(safe-area-inset-bottom) + 15px))}.ditanStage{grid-template-columns:1fr;gap:5px}.ditanCat{width:118px;margin:0 0 6px -8px}.ditanDialogue{padding-top:10px}#ditanLine{margin:14px 0 8px;min-height:0}#ditanChoices{gap:4px 18px}.ditanControls{gap:14px}}
+@media(max-height:470px) and (min-width:601px){#ditanIntro{padding-bottom:18px}.ditanStage{grid-template-columns:120px minmax(0,1fr);gap:24px}#ditanLine{margin:9px 0;min-height:0;font-size:20px}}
+@media(prefers-reduced-motion:reduce){.ditanCat,.ditanGlow,.ditanDialogue .ditanReveal,#ditanIntro{animation:none!important}}
+
+/* Locale selector stays in the existing quiet navigation. */
+#siteLanguage{pointer-events:auto;color:#999;background:#000;border:0;font:400 11px/1.5 var(--sans);padding:7px 0;max-width:105px;cursor:pointer}#siteLanguage:focus-visible{outline:1px solid #999;outline-offset:3px}#siteLanguage option{background:#111;color:#eee}html[lang="zh-CN"]{--sans:"Manrope","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--serif:"Bodoni Moda",Didot,"Songti SC","Noto Serif CJK SC",Georgia,serif}html[lang="zh-CN"] #panel .meta{letter-spacing:.08em}@media(max-width:600px){.headerLinks{gap:12px}#siteLanguage{font-size:10px;max-width:85px}}
+
+/* Unavailable independent works remain readable but are not interactive. */
+#panel .workIndexIndependent{font:400 11px/1.55 var(--sans);color:#929292;margin-top:6px;overflow-wrap:anywhere}
+#panel .workIndexUnavailable .workIndexTitle{color:#858585}
+#panel .workIndexUnavailable .workIndexIndependent{color:#858585}
+#panel .workAvailability{font:400 11px/1.55 var(--sans);color:#929292;margin:5px 0 0;overflow-wrap:anywhere}

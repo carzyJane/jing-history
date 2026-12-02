@@ -1,5 +1,96 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s),canvas=$('#field'),ctx=canvas.getContext('2d',{alpha:false}),data=window.JING_HISTORY,base=structuredClone(data.nodes),edges=structuredClone(data.edges),key='jing-history-v2.6',reduced=matchMedia('(prefers-reduced-motion: reduce)');
+// All author-provided content and UI use a single locale. Visitor-authored text stays verbatim.
+const ZH_UI = {
+  "Browser storage is unavailable.": "浏览器存储不可用。",
+  "Undone": "已撤销",
+  "a new thought.": "一个新念头。",
+  "Link to be added.": "链接待补充。",
+  "back to fusion ↗": "返回融合 ↗",
+  "fork this thought +": "延伸这个念头 +",
+  "submit for review ↗": "提交审核 ↗",
+  "remove my fragment": "删除我的碎片",
+  "Separate the fusion first.": "请先分离融合节点。",
+  "Visit": "访问",
+  "Visit work": "访问作品",
+  "Source": "源码",
+  "Visit product": "访问产品",
+  "Earlier product entry": "早期产品入口",
+  "Templates / Gaoding": "模板 / 稿定",
+  "Editor (historical link)": "编辑器（历史链接）",
+  "TapTap": "TapTap",
+  "A real creation": "真实的创作",
+  "Name this thought": "为这个念头命名",
+  "What could these become together?": "它们结合在一起，会变成什么？",
+  "Your idea": "你的想法",
+  "keep this thought +": "保留这个念头 +",
+  "Kept in your space.": "已保存在你的空间。",
+  "separate again ↗": "重新分离 ↗",
+  "works.": "作品。",
+  "Independently developed": "独立开发",
+  "Temporarily taken down for review.": "因审核暂时下架。",
+  "Frontend Engineer": "前端工程师",
+  "Frontend Development Engineer": "前端开发工程师",
+  "A NEW BRANCH": "新的分支",
+  "what if?": "如果……？",
+  "Your thought": "你的念头",
+  "A little more (optional)": "再写一点（选填）",
+  "Name (optional)": "名字（选填）",
+  "Link (optional)": "链接（选填）",
+  "plant a fragment +": "种下一颗碎片 +",
+  "Use an http or https link.": "请输入 http 或 https 链接。",
+  "A fragment of your own.": "一颗属于你的碎片。",
+  "Private until you choose to share.": "在你选择分享之前，仅自己可见。",
+  "Submitted for review.": "已提交审核。",
+  "Could not submit. Your local fragment is safe.": "提交失败，你的本地碎片已保留。",
+  "origin": "起点",
+  "intention": "动机",
+  "artifact": "作品",
+  "question": "疑问",
+  "experience": "经历",
+  "interest": "兴趣",
+  "medium": "媒介",
+  "fusion": "融合",
+  "fragment": "碎片",
+  "draft": "草稿",
+  "A living field of light. Open the index for direct work links.": "一片会呼吸的光。打开索引可直接访问作品。",
+  "Return to origin": "返回起点",
+  "Talk to Ditan": "与 Ditan 对话",
+  "Open works index": "打开作品索引",
+  "Email Jing": "联系 Jing",
+  "Undo": "撤销",
+  "Reset view": "重置视角",
+  "Leave a fragment": "留下碎片",
+  "Fragment details": "碎片详情",
+  "Close details": "关闭详情",
+  "Change dialogue language": "切换网站语言",
+  "Dialogue choices": "对话选项",
+  "index ↗": "索引 ↗",
+  "+ fragment": "+ 碎片",
+  "Skip ↗": "跳过 ↗",
+  "Website language": "网站语言",
+  "Auto": "自动"
+};
+const languageKey='jing-history-language-v1';
+function browserLanguage(){const prefs=typeof navigator==='undefined'?['en']:(navigator.languages?.length?navigator.languages:[navigator.language||'en']);for(const value of prefs){const root=String(value).toLowerCase().split('-')[0];if(root==='zh'||root==='en')return root}return 'en'}
+let languageMode='auto';try{const mode=localStorage.getItem(languageKey);if(['en','zh','auto'].includes(mode))languageMode=mode}catch{}
+let lang=languageMode==='auto'?browserLanguage():languageMode;
+const tr=s=>lang==='zh'?(ZH_UI[s]??s):s;
+function nodeTitle(n){if(n.kind==='fusion'&&n.title==='a new thought.')return tr(n.title);return n.i18n?.[lang]?.title??n.title}
+function nodeText(n){return n.i18n?.[lang]?.text??n.text}
+function localPeriod(s){if(lang!=='zh')return s;const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return s.replace(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})/g,(_,m,y)=>`${y}年${months.indexOf(m)+1}月`).replace(' – ',' 至 ')}
+let panelView=null, refreshDitan=null;
+function syncLanguageUI(){
+  if(document.documentElement)document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+  for(const [id,txt] of [['#field','A living field of light. Open the index for direct work links.'],['#home','Return to origin'],['#ditanReplay','Talk to Ditan'],['#indexBtn','Open works index'],['.contactEmail','Email Jing'],['#undo','Undo'],['#reset','Reset view'],['#plant','Leave a fragment'],['#panel','Fragment details'],['#close','Close details'],['#ditanLang','Change dialogue language'],['#ditanChoices','Dialogue choices'],['#siteLanguage','Website language']])$(id)?.setAttribute('aria-label',tr(txt));
+  if($('#indexBtn'))$('#indexBtn').textContent=tr('index ↗');if($('#plant'))$('#plant').textContent=tr('+ fragment');
+  const select=$('#siteLanguage');if(select){select.value=languageMode;const auto=$('#langAuto');if(auto)auto.textContent=`${tr('Auto')} · ${lang==='zh'?'中文':'EN'}`}
+}
+function setLanguage(mode){if(!['auto','zh','en'].includes(mode))return;languageMode=mode;try{localStorage.setItem(languageKey,mode)}catch{};const next=mode==='auto'?browserLanguage():mode;const changed=lang!==next;lang=next;syncLanguageUI();if(!changed)return;
+  if(labelNode)label.textContent=nodeTitle(labelNode);
+  if(panelView&&!panel.hidden){const fields=Array.from(body.querySelectorAll?.('input, textarea')||[]).map(e=>e.value);const view=panelView;const scroll=panel.scrollTop;view();Array.from(body.querySelectorAll?.('input, textarea')||[]).forEach((e,i)=>{if(i<fields.length)e.value=fields[i]});panel.scrollTop=scroll}
+  refreshDitan?.();
+}
 let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{};
 const privateNodes=Array.isArray(saved.fragments)?saved.fragments.filter(n=>n&&typeof n.id==='string'&&typeof n.title==='string'&&Number.isFinite(n.x)&&Number.isFinite(n.y)):[];
 const savedClusters=Array.isArray(saved.clusters)?saved.clusters.filter(n=>n&&n.kind==='fusion'&&typeof n.id==='string'&&Array.isArray(n.members)&&n.members.length===2&&Number.isFinite(n.x)&&Number.isFinite(n.y)):[];
@@ -87,7 +178,7 @@ function draw(now){
   }
   if(nearMerge){const n=lookup(gesture.id);ctx.globalAlpha=.20;ctx.lineWidth=1;ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(n.sx,n.sy);ctx.lineTo(nearMerge.sx,nearMerge.sy);ctx.stroke()}
   ctx.globalAlpha=1;
-  if(active&&labelNode!==active){labelNode=active;label.textContent=active.title;labelOpacity=0}
+  if(active&&labelNode!==active){labelNode=active;label.textContent=nodeTitle(active);labelOpacity=0}
   if(labelNode){const r=clamp(Math.sqrt(cam.z/fitZoom),.52,1.42);const desired=active===labelNode?1:0;labelOpacity=mix(labelOpacity,desired,quiet?1:1-Math.pow(.90,dt));label.style.opacity=labelOpacity.toFixed(3);const x=clamp(labelNode.sx,Math.min(125,W/2),Math.max(W-125,W/2));const y=clamp(labelNode.sy+78*r,44,H-42);label.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%)`;if(labelOpacity<.008&&!active){labelNode=null;label.textContent=''}}
   if(completedMerge)finishFusion(completedMerge,now);
 }
@@ -119,42 +210,90 @@ function splitFusion(n){
 }
 function end(e,cancel=false){if(!pointers.has(e.pointerId))return;pointers.delete(e.pointerId);if(!gesture)return;let g=gesture;if(g.type==='pinch'){if(pointers.size===0)gesture=null;return}gesture=null;if(g.moved){if(g.type==='node'){const n=lookup(g.id),q=!cancel&&n&&!n.shared?candidate(n):null;if(q&&beginFusion(n,q))return;save()}return}if(cancel)return;if(g.id)openNode(g.id,true);else closePanel()}
 canvas.addEventListener('pointerup',e=>end(e));canvas.addEventListener('pointercancel',e=>end(e,true));canvas.addEventListener('pointerleave',()=>{pointer.inside=false;hover=null});
-function notify(text){clearTimeout(toastTimer);$('#toast').textContent=text;$('#toast').classList.add('show');toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2300)}
+function notify(text){clearTimeout(toastTimer);$('#toast').textContent=tr(text);$('#toast').classList.add('show');toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2300)}
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}
 function button(text,fn,cls='panelAction'){let b=el('button',text,cls);b.addEventListener('click',fn);return b}
 function safeURL(s){try{let u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}}
-const panel=$('#panel'),body=$('#panelBody');function show(){if(panel.hidden)focus=document.activeElement;pointer.inside=false;hover=null;panel.hidden=false;body.replaceChildren();$('#close').focus({preventScroll:true})}function closePanel(){selected=null;if(!panel.hidden){panel.hidden=true;if(focus&&focus.isConnected)focus.focus({preventScroll:true})}}
-function openNode(id,move=false){let n=lookup(id);if(!n)return;selected=owner(id);show();const anchor=lookup(selected)||n;if(move){velocity={x:0,y:0};let z=clamp(cam.z,fitZoom*.8,fitZoom*1.12);target={x:anchor.x+(W>600?Math.min(400,W)*.24/z:0),y:anchor.y+(W<=600?H*.28/z:0),z}}body.append(el('div',[n.date,n.kind,n.draft?'draft':null].filter(Boolean).join(' / '),'meta'),el('h1',n.title));if(n.kind==='fusion'){renderFusion(n);return}if(n.text)body.append(el('p',n.text));if(n.image&&(!n.shared&&n.kind!=='fragment')){const img=el('img');img.className='art';img.src=n.image;img.alt=n.imageAlt||n.title;body.append(img)}if(n.author)body.append(el('p',`— ${n.author}`));appendLinks(body,n);if(n.linkPending)body.append(el('p','Link to be added.','meta'));body.append(el('div',undefined,'sep'));if(owner(id)!==id)body.append(button('back to fusion ↗',()=>openNode(owner(id))));body.append(button('fork this thought +',()=>form(id)));if(n.kind==='fragment'&&!n.shared){if(api&&!n.submitted&&base.some(b=>b.id===n.parent))body.append(button('submit for review ↗',()=>submit(n)));body.append(button('remove my fragment',()=>{snapshot();if(owner(id)!==id){notify('Separate the fusion first.');return}nodes=nodes.filter(x=>x.id!==id);privateEdges=privateEdges.filter(e=>e.from!==id&&e.to!==id);save();closePanel()}))}}
-function appendLinks(container,n){for(const link of n.links||[]){const url=safeURL(link.url);if(!url)continue;const a=el('a',`${link.label||'Visit'} ↗`);a.href=url;a.target='_blank';a.rel='noopener noreferrer';container.append(a)}}
+const panel=$('#panel'),body=$('#panelBody');function show(){if(panel.hidden)focus=document.activeElement;pointer.inside=false;hover=null;panel.hidden=false;body.replaceChildren();$('#close').focus({preventScroll:true})}function closePanel(){selected=null;panelView=null;if(!panel.hidden){panel.hidden=true;if(focus&&focus.isConnected)focus.focus({preventScroll:true})}}
+function openNode(id,move=false){let n=lookup(id);if(!n)return;selected=owner(id);show();panelView=()=>openNode(id,false);const anchor=lookup(selected)||n;if(move){velocity={x:0,y:0};let z=clamp(cam.z,fitZoom*.8,fitZoom*1.12);target={x:anchor.x+(W>600?Math.min(400,W)*.24/z:0),y:anchor.y+(W<=600?H*.28/z:0),z}}body.append(el('div',[n.date,tr(n.kind),n.draft?tr('draft'):null].filter(Boolean).join(' / '),'meta'),el('h1',nodeTitle(n)));if(n.kind==='fusion'){renderFusion(n);return}if(nodeText(n))body.append(el('p',nodeText(n)));if(n.image&&(!n.shared&&n.kind!=='fragment')){const img=el('img');img.className='art';img.src=n.image;img.alt=n.imageAlt||nodeTitle(n);body.append(img)}if(n.author)body.append(el('p',`— ${n.author}`));appendLinks(body,n);appendAvailability(body,n);body.append(el('div',undefined,'sep'));if(owner(id)!==id)body.append(button(tr('back to fusion ↗'),()=>openNode(owner(id))));body.append(button(tr('fork this thought +'),()=>form(id)));if(n.kind==='fragment'&&!n.shared){if(api&&!n.submitted&&base.some(b=>b.id===n.parent))body.append(button(tr('submit for review ↗'),()=>submit(n)));body.append(button(tr('remove my fragment'),()=>{snapshot();if(owner(id)!==id){notify('Separate the fusion first.');return}nodes=nodes.filter(x=>x.id!==id);privateEdges=privateEdges.filter(e=>e.from!==id&&e.to!==id);save();closePanel()}))}}
+function appendAvailability(container,n){if(n.availability==='under-review')container.append(el('p',tr('Temporarily taken down for review.'),'workAvailability'));else if(n.linkPending)container.append(el('p',tr('Link to be added.'),'meta'))}
+function appendLinks(container,n){if(n.availability==='under-review')return;for(const link of n.links||[]){const url=safeURL(link.url);if(!url)continue;const a=el('a',`${tr(link.label||'Visit')} ↗`);a.href=url;a.target='_blank';a.rel='noopener noreferrer';container.append(a)}}
 function renderFusion(n){
-  const parts=leaves(n);body.append(el('p',parts.map(q=>q.title).join(' + '),'fusionEquation'));
-  for(const work of matchedRecipes(n)){const section=el('div',undefined,'fusionPart');section.append(el('div','A real creation','meta'),button(work.title,()=>openNode(work.id,false),'fusionName'));if(work.text)section.append(el('p',work.text));appendLinks(section,work);if(work.linkPending)section.append(el('p','Link to be added.','meta'));body.append(section)}
-  for(const q of parts){const section=el('div',undefined,'fusionPart');section.append(button(q.title,()=>openNode(q.id,false),'fusionName'));appendLinks(section,q);body.append(section)}
-  const f=el('form',undefined,'fusionForm'),title=el('input'),note=el('textarea');title.value=n.title==='a new thought.'?'':n.title;title.placeholder='Name this thought';title.maxLength=100;title.setAttribute('aria-label','Name this thought');note.value=n.text||'';note.placeholder='What could these become together?';note.maxLength=1000;note.setAttribute('aria-label','Your idea');const b=el('button','keep this thought +','panelAction');b.type='submit';f.append(title,note,b);f.addEventListener('submit',e=>{e.preventDefault();snapshot();n.title=title.value.trim()||'a new thought.';n.text=note.value.trim();save();openNode(n.id);notify('Kept in your space.')});body.append(f,button('separate again ↗',()=>splitFusion(n)));
+  const parts=leaves(n);body.append(el('p',parts.map(nodeTitle).join(' + '),'fusionEquation'));
+  for(const work of matchedRecipes(n)){const section=el('div',undefined,'fusionPart');section.append(el('div',tr('A real creation'),'meta'),button(nodeTitle(work),()=>openNode(work.id,false),'fusionName'));if(nodeText(work))section.append(el('p',nodeText(work)));appendLinks(section,work);appendAvailability(section,work);body.append(section)}
+  for(const q of parts){const section=el('div',undefined,'fusionPart');section.append(button(nodeTitle(q),()=>openNode(q.id,false),'fusionName'));appendLinks(section,q);appendAvailability(section,q);body.append(section)}
+  const f=el('form',undefined,'fusionForm'),title=el('input'),note=el('textarea');title.value=n.title==='a new thought.'?'':n.title;title.placeholder=tr('Name this thought');title.maxLength=100;title.setAttribute('aria-label',tr('Name this thought'));note.value=n.text||'';note.placeholder=tr('What could these become together?');note.maxLength=1000;note.setAttribute('aria-label',tr('Your idea'));const b=el('button',tr('keep this thought +'),'panelAction');b.type='submit';f.append(title,note,b);f.addEventListener('submit',e=>{e.preventDefault();snapshot();n.title=title.value.trim()||'a new thought.';n.text=note.value.trim();save();openNode(n.id);notify('Kept in your space.')});body.append(f,button(tr('separate again ↗'),()=>splitFusion(n)));
 }
 function index(){
-  selected=null;show();
-  const works=base.map(n=>({node:n,links:(n.links||[]).map(l=>({label:l.label,url:safeURL(l.url)})).filter(l=>l.url)})).filter(w=>w.links.length);
-  body.append(el('h1','works.'));
+  selected=null;show();panelView=index;
+  const works=base.map(n=>({node:n,links:(n.links||[]).map(l=>({label:l.label,url:safeURL(l.url)})).filter(l=>l.url)})).filter(w=>w.links.length||w.node.availability==='under-review');
+  body.append(el('h1',tr('works.')));
   const list=el('div',undefined,'workIndex');
   for(const {node,links} of works){
-    const section=el('div',undefined,'workIndexEntry');
-    const appendEmployment=()=>{if(node.employment?.role&&node.employment?.period){section.append(el('div',`${node.employment.role} · ${node.employment.period}`,'workIndexEmployment'))}};
-    if(links.length===1){
+    const unavailable=node.availability==='under-review';
+    const section=el('div',undefined,'workIndexEntry'+(unavailable?' workIndexUnavailable':''));
+    const appendSubtitle=()=>{
+      if(node.employment?.role&&node.employment?.period)section.append(el('div',`${tr(node.employment.role)} · ${localPeriod(node.employment.period)}`,'workIndexEmployment'));
+      else if(!node.employment)section.append(el('div',tr('Independently developed'),'workIndexIndependent'));
+    };
+    if(unavailable){
+      section.append(el('div',nodeTitle(node),'workIndexTitle'));appendSubtitle();appendAvailability(section,node);
+    }else if(links.length===1){
       const a=el('a',undefined,'workIndexMain');a.href=links[0].url;a.target='_blank';a.rel='noopener noreferrer';
-      a.append(el('span',node.title),el('span','↗','workIndexArrow'));section.append(a);appendEmployment();
+      a.append(el('span',nodeTitle(node)),el('span','↗','workIndexArrow'));section.append(a);appendSubtitle();
     }else{
-      section.append(el('div',node.title,'workIndexTitle'));appendEmployment();
+      section.append(el('div',nodeTitle(node),'workIndexTitle'));appendSubtitle();
       const row=el('div',undefined,'workIndexLinks');
-      for(const link of links){const a=el('a',`${link.label||'Visit'} ↗`);a.href=link.url;a.target='_blank';a.rel='noopener noreferrer';row.append(a)}
+      for(const link of links){const a=el('a',`${tr(link.label||'Visit')} ↗`);a.href=link.url;a.target='_blank';a.rel='noopener noreferrer';row.append(a)}
       section.append(row);
     }
     list.append(section);
   }
   body.append(list);
 }
-function form(parent){parent=lookup(parent)?.id||'origin';selected=parent;show();body.append(el('div','A NEW BRANCH','meta'),el('h1','what if?'));let f=el('form');function field(label,max,area=false){let l=el('label',label),i=el(area?'textarea':'input');i.maxLength=max;l.append(i);f.append(l);return i}let title=field('Your thought',80),text=field('A little more (optional)',500,true),author=field('Name (optional)',40),url=field('Link (optional)',500);title.required=true;let b=el('button','plant a fragment +','panelAction');b.type='submit';f.append(b);f.addEventListener('submit',e=>{e.preventDefault();let t=title.value.trim(),u=url.value.trim();if(!t)return;if(u&&!safeURL(u)){notify('Use an http or https link.');return}snapshot();let p=lookup(parent)||lookup('origin'),id='private-'+(crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));let n={id,kind:'fragment',title:t,text:text.value.trim(),author:author.value.trim(),parent:p.id,x:p.x+200+Math.random()*140,y:p.y+140+Math.random()*120,links:u?[{label:'Visit',url:u}]:[]};init(n);nodes.push(n);save();openNode(id,true);notify('A fragment of your own.')});body.append(f,el('p','Private until you choose to share.'))}
+function form(parent){parent=lookup(parent)?.id||'origin';selected=parent;show();panelView=()=>form(parent);body.append(el('div',tr('A NEW BRANCH'),'meta'),el('h1',tr('what if?')));let f=el('form');function field(label,max,area=false){let l=el('label',label),i=el(area?'textarea':'input');i.maxLength=max;l.append(i);f.append(l);return i}let title=field(tr('Your thought'),80),text=field(tr('A little more (optional)'),500,true),author=field(tr('Name (optional)'),40),url=field(tr('Link (optional)'),500);title.required=true;let b=el('button',tr('plant a fragment +'),'panelAction');b.type='submit';f.append(b);f.addEventListener('submit',e=>{e.preventDefault();let t=title.value.trim(),u=url.value.trim();if(!t)return;if(u&&!safeURL(u)){notify('Use an http or https link.');return}snapshot();let p=lookup(parent)||lookup('origin'),id='private-'+(crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));let n={id,kind:'fragment',title:t,text:text.value.trim(),author:author.value.trim(),parent:p.id,x:p.x+200+Math.random()*140,y:p.y+140+Math.random()*120,links:u?[{label:'Visit',url:u}]:[]};init(n);nodes.push(n);save();openNode(id,true);notify('A fragment of your own.')});body.append(f,el('p',tr('Private until you choose to share.')))}
 async function submit(n){try{let r=await fetch('/api/fragments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:n.title,text:n.text||'',author:n.author||'',parent:n.parent,url:n.links?.[0]?.url||''})});if(!r.ok)throw Error();n.submitted=true;save();openNode(n.id);notify('Submitted for review.')}catch{notify('Could not submit. Your local fragment is safe.')}}
 $('#home').onclick=()=>{closePanel();cancelMotion();target=fit()};$('#reset').onclick=()=>{closePanel();cancelMotion();target=fit()};$('#indexBtn').onclick=index;$('#plant').onclick=()=>form(selected||'origin');$('#close').onclick=closePanel;$('#undo').onclick=undo;document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});$('#hint')?.remove();
-if(location.protocol!=='file:')fetch('/api/fragments').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(!Array.isArray(d.fragments))return;api=true;for(const n of d.fragments){if(n&&typeof n.id==='string'&&typeof n.title==='string'&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&!lookup(n.id)){init(n);nodes.push(n)}}}).catch(()=>{});
+if(!window.JING_STATIC_HOST&&location.protocol!=='file:')fetch('/api/fragments').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(!Array.isArray(d.fragments))return;api=true;for(const n of d.fragments){if(n&&typeof n.id==='string'&&typeof n.title==='string'&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&!lookup(n.id)){init(n);nodes.push(n)}}}).catch(()=>{});
+// First-person dialogue. The scene is intentionally separate from the graph state.
+function initDitan(){
+  const intro=$('#ditanIntro');if(!intro)return;
+  const line=$('#ditanLine'),choices=$('#ditanChoices'),langButton=$('#ditanLang'),skip=$('#ditanSkip'),replay=$('#ditanReplay');
+  const seenKey='jing-history-ditan-intro-v1';
+  const dialogue={
+    zh:{
+      arrival:{line:'这是一个世界。\n我来指引你……',options:[['什么世界？','question'],['你是谁？','identity']]},
+      identity:{line:'Ditan。一只猫。\n这里暂时归我管。',options:[['什么世界？','question'],['带路。','question']]},
+      question:{line:'别管。',options:[['不管规则','end'],['继续','wander']]},
+      wander:{line:'拖动光点。靠近一点。\n有些东西只有走过去才会发现。',options:[['继续','fusion'],['我自己来','end']]},
+      fusion:{line:'把两个光点放在一起。\n有时候，它们会变成新的东西。',options:[['比如？','works'],['我自己试试','end']]},
+      works:{line:'有些光，通往真的存在过的世界。\n点进去看看。',options:[['继续','farewell']]},
+      farewell:{line:'哦，对了。别太相信规则。\n欢迎来到地球 Online 的一个支线世界。',options:[['进入世界','end']]}
+    },
+    en:{
+      arrival:{line:'This is a world.\nI’ll be your guide…',options:[['What world?','question'],['Who are you?','identity']]},
+      identity:{line:'Ditan. A cat.\nI’m in charge here. For now.',options:[['What world?','question'],['Lead the way.','question']]},
+      question:{line:'Never mind.',options:[['Ignore the rules','end'],['Continue','wander']]},
+      wander:{line:'Move the lights. Get a little closer.\nSome things only appear when you go looking.',options:[['Continue','fusion'],['I’ll find my own way','end']]},
+      fusion:{line:'Bring two lights together.\nSometimes they become something new.',options:[['Like what?','works'],['I’ll try it','end']]},
+      works:{line:'Some lights lead to worlds that really exist.\nGo inside.',options:[['Continue','farewell']]},
+      farewell:{line:'Oh, and don’t trust the rules too much.\nWelcome to a side quest in Earth Online.',options:[['Enter the world','end']]}
+    }
+  };
+  let scene='arrival',restoreFocus=null,open=false;
+  const background=['#field','header','footer','#panel'].map(s=>$(s)).filter(Boolean);
+  function render(){
+    const d=dialogue[lang][scene];intro.dataset.lang=lang;line.lang=lang;choices.lang=lang;
+    langButton.textContent=lang==='zh'?'EN':'中文';skip.textContent=lang==='zh'?'跳过 ↗':'Skip ↗';
+    line.textContent=d.line;line.classList.remove('ditanReveal');void line.offsetWidth;line.classList.add('ditanReveal');
+    choices.replaceChildren();for(const [text,next] of d.options){const b=button(text,()=>{if(next==='end')finish();else{scene=next;render();choices.firstElementChild?.focus({preventScroll:true})}},'ditanOption');b.type='button';choices.append(b)}
+  }
+  function start(){if(open)return;restoreFocus=document.activeElement;closePanel();cancelMotion();pointer.inside=false;hover=null;selected=null;scene='arrival';open=true;intro.hidden=false;for(const node of background)node.inert=true;render();choices.firstElementChild?.focus({preventScroll:true})}
+  function finish(){if(!open)return;open=false;intro.hidden=true;for(const node of background)node.inert=false;try{localStorage.setItem(seenKey,'1')}catch{};if(restoreFocus===replay)replay.focus({preventScroll:true});else $('#indexBtn').focus({preventScroll:true})}
+  refreshDitan=()=>{if(open)render()};langButton.onclick=()=>setLanguage(lang==='zh'?'en':'zh');skip.onclick=finish;replay.onclick=start;
+  intro.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();finish();return}if(e.key==='Tab'){const items=[langButton,skip,...choices.querySelectorAll('button')];const i=items.indexOf(document.activeElement);if((e.shiftKey&&i<=0)||(!e.shiftKey&&i===items.length-1)){e.preventDefault();items[e.shiftKey?items.length-1:0].focus()}}});
+  let seen=false;try{seen=localStorage.getItem(seenKey)==='1'}catch{};if(!seen)start();
+}
+syncLanguageUI();const siteLanguage=$('#siteLanguage');if(siteLanguage)siteLanguage.addEventListener('change',()=>setLanguage(siteLanguage.value));addEventListener('languagechange',()=>{if(languageMode==='auto')setLanguage('auto')});
+initDitan();
 })();

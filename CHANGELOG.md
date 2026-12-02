@@ -1,3 +1,13 @@
+# 3.11 — IELTS index group
+
+- Group the four IELTS learning sites under one bilingual index entry with four named live links. Individual nodes and source links remain in their details.
+
+# 3.10 — Learning works
+
+- Complete the four IELTS learning websites in the index and canvas.
+- Add Writing Slowly, restore WordTrail and Paraphrase Radar live links, and retain existing source links.
+- Localize project descriptions and preserve independent credits.
+
 # 3.9 — Ditan light
 
 - White filled cat silhouette with softly blurred edges and a breathing diffuse halo.

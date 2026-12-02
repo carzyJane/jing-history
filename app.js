@@ -229,7 +229,28 @@ function index(){
   const works=base.map(n=>({node:n,links:(n.links||[]).map(l=>({label:l.label,url:safeURL(l.url)})).filter(l=>l.url)})).filter(w=>w.links.length||w.node.availability==='under-review');
   body.append(el('h1',tr('works.')));
   const list=el('div',undefined,'workIndex');
+  const groups=data.indexGroups||[], renderedGroups=new Set();
+  const workById=new Map(works.map(w=>[w.node.id,w]));
+  const groupByMember=new Map(groups.flatMap(g=>g.members.map(m=>[m.id,g])));
   for(const {node,links} of works){
+    const group=groupByMember.get(node.id);
+    if(group){
+      if(renderedGroups.has(group.id))continue;
+      renderedGroups.add(group.id);
+      const section=el('div',undefined,'workIndexEntry');
+      section.append(el('div',group.i18n?.[lang]?.title??group.title,'workIndexTitle'),el('div',tr('Independently developed'),'workIndexIndependent'));
+      const row=el('div',undefined,'workIndexLinks');
+      for(const member of group.members){
+        const work=workById.get(member.id);
+        if(!work||work.node.availability==='under-review')continue;
+        const link=work.links.find(l=>l.label==='Visit work')||work.links.find(l=>l.label!=='Source');
+        if(!link)continue;
+        const a=el('a',`${member.i18n?.[lang]?.title??nodeTitle(work.node)} ↗`);
+        a.href=link.url;a.target='_blank';a.rel='noopener noreferrer';row.append(a);
+      }
+      if(row.children.length){section.append(row);list.append(section)}
+      continue;
+    }
     const unavailable=node.availability==='under-review';
     const section=el('div',undefined,'workIndexEntry'+(unavailable?' workIndexUnavailable':''));
     const appendSubtitle=()=>{

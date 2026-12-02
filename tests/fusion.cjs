@@ -24,7 +24,8 @@ savedState.clusters=[{id:'fusion-horror',kind:'fusion',title:'末日地铁',text
 selectors['#indexBtn'].onclick();
 const all=(e)=>[e,...e.children.flatMap(all)];
 const anchors=all(body).filter(e=>e.tag==='a');
-const expected=C.JING_HISTORY.nodes.flatMap(n=>n.links||[]).map(l=>new URL(l.url).href);
+const groupedIds=new Set(C.JING_HISTORY.indexGroups.flatMap(g=>g.members.map(m=>m.id)));
+const expected=C.JING_HISTORY.nodes.flatMap(n=>(n.links||[]).filter(l=>!groupedIds.has(n.id)||l.label==='Visit work')).map(l=>new URL(l.url).href);
 assert.deepEqual(Array.from(anchors.map(a=>a.href)).sort(),Array.from(expected).sort());
 assert(anchors.every(a=>a.target==='_blank'&&a.rel==='noopener noreferrer'));
 assert(!all(body).some(e=>e.tag==='input'||e.tag==='button'));
@@ -44,5 +45,14 @@ const disabled=all(body).find(e=>e.className==='workIndexEntry workIndexUnavaila
 assert(disabled&&find(disabled,e=>e.textContent==='活成这样子'));
 assert(find(disabled,e=>e.textContent==='Temporarily taken down for review.'));
 assert(!all(disabled).some(e=>e.tag==='a'||e.tag==='button'));
-const indie=all(body).filter(e=>e.className==='workIndexIndependent');assert.equal(indie.length,4);assert(indie.every(e=>e.textContent==='Independently developed'));
-console.log('PASS: unavailable indie game appears as a non-interactive entry; four independent-work subtitles.');
+const indie=all(body).filter(e=>e.className==='workIndexIndependent');assert.equal(indie.length,3);assert(indie.every(e=>e.textContent==='Independently developed'));
+console.log('PASS: unavailable indie game appears as a non-interactive entry; three independent-work subtitles.');
+
+const groupEntry=all(body).find(e=>e.className==='workIndexEntry'&&find(e,c=>c.textContent==='IELTS Learning'));
+assert(groupEntry);const groupLinks=all(groupEntry).filter(e=>e.tag==='a');
+assert.deepEqual(groupLinks.map(a=>a.textContent),['i should be studying. ↗','WordTrail ↗','Writing Slowly ↗','paraphrase radar ↗']);
+assert.equal(all(body).filter(e=>e.className==='workIndexEntry'&&find(e,c=>c.textContent==='IELTS Learning')).length,1);
+for(const id of groupedIds)assert(!all(body).some(e=>e.className==='workIndexTitle'&&e.textContent===C.JING_HISTORY.nodes.find(n=>n.id===id).title));
+for(const [id,url] of Object.entries({vocabulary:"https://wanglu-vocabulary.netlify.app/",radar:"https://carzyjane.github.io/paraphrase-radar/",wordtrail:"https://wordtrail-ielts.netlify.app/","writing-slowly":"https://writingslowly-ielts.netlify.app/"})){assert(anchors.some(a=>a.href===url));C.__openNode(id);assert(find(body,e=>e.tag==="a"&&e.href===url));}console.log("PASS: all four learning websites in index and node details.");
+
+store['jing-history-language-v1']='zh';vm.runInContext(fs.readFileSync(path+'app.js','utf8').replace(/\}\)\(\);\s*$/, 'window.__openNode=openNode;})();'),C);selectors['#indexBtn'].onclick();const zhGroup=all(body).find(e=>e.className==='workIndexEntry'&&find(e,c=>c.textContent==='雅思学习'));assert(zhGroup);assert.deepEqual(all(zhGroup).filter(e=>e.tag==='a').map(a=>a.textContent),['王陆词汇训练室 ↗','词间奇遇 ↗','词伙慢慢来 ↗','换词雷达 ↗']);assert(find(zhGroup,e=>e.textContent==='独立开发'));console.log('PASS: one bilingual IELTS group, four named live links; individual canvas entries retained.');

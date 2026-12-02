@@ -1,6 +1,19 @@
 // Canonical catalog. Professional contributions are not sole-authored products. Historical links may have changed.
 window.JING_HISTORY = {
   "version": 4,
+  "indexGroups": [
+    {
+      "id": "ielts-learning",
+      "title": "IELTS Learning",
+      "i18n": {"zh": {"title": "雅思学习"}},
+      "members": [
+        {"id": "vocabulary", "i18n": {"zh": {"title": "王陆词汇训练室"}}},
+        {"id": "wordtrail", "i18n": {"zh": {"title": "词间奇遇"}}},
+        {"id": "writing-slowly", "i18n": {"zh": {"title": "词伙慢慢来"}}},
+        {"id": "radar", "i18n": {"zh": {"title": "换词雷达"}}}
+      ]
+    }
+  ],
   "nodes": [
     {
       "id": "origin",
@@ -80,7 +93,7 @@ window.JING_HISTORY = {
       ],
       "i18n": {
         "zh": {
-          "title": "i should be studying.",
+          "title": "王陆词汇训练室 · i should be studying.",
           "text": "用于单词识别、听写和拼写的词汇练习工具。"
         }
       },
@@ -94,9 +107,13 @@ window.JING_HISTORY = {
       "x": 755,
       "y": -135,
       "date": "2026",
-      "text": "A personal language-learning experiment.",
+      "text": "A study tool for recognising paraphrases and synonym patterns in IELTS.",
       "visual": "radar",
       "links": [
+        {
+          "label": "Visit work",
+          "url": "https://carzyjane.github.io/paraphrase-radar/"
+        },
         {
           "label": "Source",
           "url": "https://github.com/carzyJane/paraphrase-radar"
@@ -104,8 +121,8 @@ window.JING_HISTORY = {
       ],
       "i18n": {
         "zh": {
-          "title": "paraphrase radar",
-          "text": "一项个人语言学习实验。"
+          "title": "换词雷达 · Paraphrase Radar",
+          "text": "用于雅思同义替换与改写识别的学习工具。"
         }
       },
       "independent": true
@@ -304,15 +321,43 @@ window.JING_HISTORY = {
     {
       "id": "wordtrail",
       "kind": "artifact",
-      "title": "wordtrail",
+      "title": "WordTrail",
       "x": 1050,
       "y": 650,
-      "text": "A personal reading-tool project. Public link not yet supplied.",
-      "draft": true,
+      "text": "A reading and vocabulary trainer for IELTS.",
       "i18n": {
         "zh": {
-          "title": "wordtrail",
-          "text": "个人阅读工具项目，公开链接尚未提供。"
+          "title": "词间奇遇 · WordTrail",
+          "text": "结合雅思阅读与词汇学习的训练工具。"
+        }
+      },
+      "independent": true,
+      "date": "2026",
+      "links": [
+        {
+          "label": "Visit work",
+          "url": "https://wordtrail-ielts.netlify.app/"
+        }
+      ]
+    },
+    {
+      "id": "writing-slowly",
+      "kind": "artifact",
+      "title": "Writing Slowly",
+      "x": 360,
+      "y": 740,
+      "date": "2026",
+      "text": "An IELTS writing practice tool.",
+      "links": [
+        {
+          "label": "Visit work",
+          "url": "https://writingslowly-ielts.netlify.app/"
+        }
+      ],
+      "i18n": {
+        "zh": {
+          "title": "词伙慢慢来 · Writing Slowly",
+          "text": "用于雅思写作训练的学习工具。"
         }
       },
       "independent": true
@@ -887,6 +932,11 @@ window.JING_HISTORY = {
       "to": "game-expo",
       "kind": "associated",
       "from": "fire-city"
+    },
+    {
+      "from": "language",
+      "to": "writing-slowly",
+      "kind": "associated"
     }
   ],
   "recipes": [

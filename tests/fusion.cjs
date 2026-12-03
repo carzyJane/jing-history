@@ -64,7 +64,7 @@ const zhGaoding=all(body).find(e=>e.className==='workIndexEntry'&&find(e,c=>c.te
 
 // Thought stars are bilingual catalog nodes; identity is restricted to relevant work.
 const thoughtStars=C.JING_HISTORY.nodes.filter(n=>n.kind==='thought');
-assert.equal(thoughtStars.length,13);
+assert.equal(thoughtStars.length,23);
 assert(thoughtStars.every(n=>n.i18n.zh.title&&!n.links&&!n.identity));
 for(const id of ['work','visual-editors','motion','whiteboard','prototypes','pi-company','ai-web','ai-slides','wonders','gaoding','gaoding-image','gaoding-video','jsdesign']){
   C.__openNode(id);

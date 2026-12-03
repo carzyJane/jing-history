@@ -937,6 +937,146 @@ window.JING_HISTORY = {
           "text": ""
         }
       }
+    },
+    {
+      "id": "workplace-table",
+      "kind": "thought",
+      "title": "I once flipped a table in my boss's office, pointed my finger at him and said, ‘You petty little man.’",
+      "x": -830,
+      "y": -690,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "我曾在老板办公室掀过桌子，指着他的鼻子骂：你这个小人。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "workplace-bullying",
+      "kind": "thought",
+      "title": "I was once bullied in a meeting, where my technical competence was publicly questioned.",
+      "x": -530,
+      "y": -820,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "我曾在会议室里遭受霸凌，技术能力被公开质疑。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "workplace-displaced-anger",
+      "kind": "thought",
+      "title": "I have borne other people's displaced anger countless times, and I have passed it on myself.",
+      "x": -230,
+      "y": -690,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "我曾无数次承受同事的迁怒，也曾把愤怒传给同事。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "workplace-downward-pressure",
+      "kind": "thought",
+      "title": "Power exerts pressure from above. Suffering spreads sideways.",
+      "x": 70,
+      "y": -570,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "上级向下施压，痛苦却在底层横向扩散。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "workplace-victim-participant",
+      "kind": "thought",
+      "title": "I was both a victim of workplace cruelty and a participant in it.",
+      "x": 340,
+      "y": -890,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "我曾是这种职场暴力的受害者，也曾是它的参与者。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "workplace-management",
+      "kind": "thought",
+      "title": "Some people's idea of management is simply turning their own incompetence into other people's suffering.",
+      "x": 630,
+      "y": -660,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "有些人所谓的管理，不过是把自己的无能转化为他人的痛苦。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "workplace-obedience",
+      "kind": "thought",
+      "title": "Obedience is branded as professionalism. Resistance is labelled emotional instability.",
+      "x": 890,
+      "y": -950,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "服从被包装成职业素养，反抗却被定义为情绪失控。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "workplace-consumables",
+      "kind": "thought",
+      "title": "A group of disposable people arguing over who is more worthy of being used up.",
+      "x": 80,
+      "y": -1030,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "一群被消耗的人，在讨论谁更有资格被消耗。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "workplace-refuse-oppressor",
+      "kind": "thought",
+      "title": "I refuse to become the oppressor just to prove that I have succeeded.",
+      "x": 630,
+      "y": -1200,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "我不想从被压迫者变成压迫者，以此证明自己成功了。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "workplace-exit",
+      "kind": "thought",
+      "title": "I don't want to climb to the top of the food chain. I want out of it.",
+      "x": 1010,
+      "y": -1360,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "我不想爬到食物链顶端，我想退出这条食物链。",
+          "text": ""
+        }
+      }
     }
   ],
   "edges": [
@@ -1248,6 +1388,86 @@ window.JING_HISTORY = {
     {
       "from": "not-resource",
       "to": "interesting-human",
+      "kind": "associated"
+    },
+    {
+      "from": "work",
+      "to": "workplace-table",
+      "kind": "associated"
+    },
+    {
+      "from": "work",
+      "to": "workplace-bullying",
+      "kind": "associated"
+    },
+    {
+      "from": "workplace-bullying",
+      "to": "workplace-displaced-anger",
+      "kind": "associated"
+    },
+    {
+      "from": "workplace-displaced-anger",
+      "to": "workplace-downward-pressure",
+      "kind": "associated"
+    },
+    {
+      "from": "not-resource",
+      "to": "workplace-downward-pressure",
+      "kind": "associated"
+    },
+    {
+      "from": "workplace-displaced-anger",
+      "to": "workplace-victim-participant",
+      "kind": "associated"
+    },
+    {
+      "from": "workplace-downward-pressure",
+      "to": "workplace-victim-participant",
+      "kind": "associated"
+    },
+    {
+      "from": "workplace-downward-pressure",
+      "to": "workplace-management",
+      "kind": "associated"
+    },
+    {
+      "from": "workplace-table",
+      "to": "workplace-obedience",
+      "kind": "associated"
+    },
+    {
+      "from": "workplace-management",
+      "to": "workplace-obedience",
+      "kind": "associated"
+    },
+    {
+      "from": "workplace-downward-pressure",
+      "to": "workplace-consumables",
+      "kind": "associated"
+    },
+    {
+      "from": "not-resource",
+      "to": "workplace-consumables",
+      "kind": "associated"
+    },
+    {
+      "from": "meritocracy",
+      "to": "workplace-consumables",
+      "kind": "associated"
+    },
+    {
+      "from": "workplace-victim-participant",
+      "to": "workplace-refuse-oppressor",
+      "kind": "associated"
+    },
+    {
+      "from": "workplace-refuse-oppressor",
+      "to": "workplace-exit",
+      "kind": "associated"
+    },
+    {
+      "from": "interesting-human",
+      "to": "workplace-exit",
       "kind": "associated"
     }
   ],

@@ -117,8 +117,9 @@ function init(n){
   const rawSize=.82+hash(n.id+'size')*.42;
   const kindBias=n.kind==='origin'?1.16:n.kind==='fusion'?1.10:n.kind==='artifact'?1.02:n.kind==='intention'?1.00:n.kind==='question'?.94:.98;
   n.sizeFactor=clamp(rawSize*kindBias,.86,1.34);
-  n.pulseSpeed=.18+n.sizeFactor*.19+hash(n.id+'tempo')*.06;
-  n.pulseDepth=.045+n.sizeFactor*.025;
+  const isThought=n.kind==='thought';
+  n.pulseSpeed=2*Math.PI/((isThought?3:4)+3*hash(n.id+'tempo'));
+  n.pulseDepth=(isThought ? .20 : .15)+.05*hash(n.id+'depth');
   n.energy=0;n.px=n.x;n.py=n.y;n.sx=0;n.sy=0
 }nodes.forEach(init);
 function save(){try{localStorage.setItem(key,JSON.stringify({positions:Object.fromEntries(nodes.filter(n=>!n.shared).map(n=>[n.id,{x:n.x,y:n.y}])),fragments:nodes.filter(n=>n.kind==='fragment'&&!n.shared).map(({id,kind,title,text,author,parent,x,y,links,submitted})=>({id,kind,title,text,author,parent,x,y,links,submitted})),clusters:nodes.filter(n=>n.kind==='fusion').map(({id,kind,title,text,members,x,y})=>({id,kind,title,text,members,x,y})),edges:privateEdges}))}catch{notify('Browser storage is unavailable.')}}
@@ -139,6 +140,22 @@ for(let i=0;i<=96;i++){
   gradient.addColorStop(u,`rgba(255,255,255,${alpha})`);
 }
 gc.fillStyle=gradient;gc.fillRect(0,0,384,384);
+// Cache a softly diffused four-point star without a hard outline.
+const thoughtGlow=document.createElement('canvas');thoughtGlow.width=thoughtGlow.height=128;
+const tc=thoughtGlow.getContext('2d');
+const sx=64,sy=64,sa=40,sb=sa*.23;
+function paintThoughtStar(){
+  tc.beginPath();tc.moveTo(sx,sy-sa);
+  tc.quadraticCurveTo(sx+sb,sy-sb,sx+sa,sy);
+  tc.quadraticCurveTo(sx+sb,sy+sb,sx,sy+sa);
+  tc.quadraticCurveTo(sx-sb,sy+sb,sx-sa,sy);
+  tc.quadraticCurveTo(sx-sb,sy-sb,sx,sy-sa);
+  tc.closePath();tc.fill();
+}
+tc.fillStyle='#fff';
+// Shadow-only layers also work in browsers without CanvasRenderingContext2D.filter.
+tc.save();tc.translate(-256,0);tc.shadowOffsetX=256;tc.shadowColor='rgba(255,255,255,.48)';tc.shadowBlur=24;paintThoughtStar();
+tc.shadowColor='rgba(255,255,255,.95)';tc.shadowBlur=10;paintThoughtStar();tc.restore();
 // A single composited label, rather than rasterizing type every animation frame.
 const label=document.createElement('div');label.className='light-label';label.setAttribute('aria-hidden','true');document.body.append(label);
 let labelNode=null,labelOpacity=0;
@@ -170,7 +187,9 @@ function draw(now){
   for(const n of visible){
     const focused=active?.id===n.id||nearMerge?.id===n.id||(nearMerge&&gesture?.id===n.id);
     n.energy=mix(n.energy,focused?1:0,quiet?1:1-Math.pow(.91,dt));
-    const pulse=quiet?.5:.5+.5*Math.sin(t*n.pulseSpeed+n.phase);
+    const isThought=n.kind==='thought';
+    const wave=t*n.pulseSpeed+n.phase;
+    const pulse=quiet ? .5 : clamp(.5+.5*Math.sin(wave+(isThought ? .65*Math.sin(wave*.37+n.seed*6.28) : 0)),0,1);
     const scale=clamp(Math.sqrt(cam.z/fitZoom),.52,1.42);
     const clusterScale=n.kind==='fusion'?Math.min(2.15,Math.sqrt(leaves(n).length)):1;
     const birth=n.born?clamp((now-n.born)/420,0,1):1;
@@ -178,18 +197,14 @@ function draw(now){
     const radius=baseRadius*(1+n.pulseDepth*pulse+.43*n.energy)*scale*(W<=700?.82:1)*clusterScale*(.83+.17*birth);
     if(n.sx+radius<0||n.sx-radius>W||n.sy+radius<0||n.sy-radius>H)continue;
     const fusing=merging&&(n===merging.a||n===merging.b);
-    ctx.globalAlpha=clamp(.84+.09*pulse+.05*n.energy,0,1)*(fusing?1-.40*clamp((now-merging.start)/480,0,1):1);
+    ctx.globalAlpha=clamp((isThought ? .25 : .40)+(isThought ? .75 : .55)*pulse+.05*n.energy,0,1)*(fusing?1-.40*clamp((now-merging.start)/480,0,1):1);
     if(n.kind==='thought'){
       // The thought is a four-point star, not a professional/creative work circle.
-      const r=radius*.48;
+      const r=radius*.64;
       ctx.drawImage(glow,n.sx-r,n.sy-r,r*2,r*2);
       const a=(9+3*pulse+4*n.energy)*scale*n.sizeFactor;
-      const x=n.sx,y=n.sy,b=a*.23;
-      ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(x,y-a);
-      ctx.quadraticCurveTo(x+b,y-b,x+a,y);
-      ctx.quadraticCurveTo(x+b,y+b,x,y+a);
-      ctx.quadraticCurveTo(x-b,y+b,x-a,y);
-      ctx.quadraticCurveTo(x-b,y-b,x,y-a);ctx.closePath();ctx.fill();
+      const extent=a*64/40;
+      ctx.drawImage(thoughtGlow,n.sx-extent,n.sy-extent,extent*2,extent*2);
     }else ctx.drawImage(glow,n.sx-radius,n.sy-radius,radius*2,radius*2);
   }
   if(nearMerge){const n=lookup(gesture.id);ctx.globalAlpha=.20;ctx.lineWidth=1;ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(n.sx,n.sy);ctx.lineTo(nearMerge.sx,nearMerge.sy);ctx.stroke()}

@@ -252,7 +252,8 @@ window.JING_HISTORY = {
           "title": "可视化编辑器",
           "text": "贯穿图片、视频、协同设计与 AI 原生内容编辑器的职业经历。"
         }
-      }
+      },
+      "identity": "disposable"
     },
     {
       "id": "motion",
@@ -267,7 +268,8 @@ window.JING_HISTORY = {
           "title": "让事物动起来",
           "text": "在即时设计，我通过性能分析优化 SVG 渲染，将 GIF 动画帧率从约 5 FPS 提升至 60 FPS。"
         }
-      }
+      },
+      "identity": "disposable"
     },
     {
       "id": "whiteboard",
@@ -282,7 +284,8 @@ window.JING_HISTORY = {
           "title": "在画布上思考",
           "text": "在即时设计，我开发白板和多模式工具，包括连接线、控制点、绘画和节点查找。"
         }
-      }
+      },
+      "identity": "disposable"
     },
     {
       "id": "prototypes",
@@ -297,7 +300,8 @@ window.JING_HISTORY = {
           "title": "47+ 原型组件",
           "text": "在即时设计开发了 47+ 个独立编辑器组件，用于交互式 UI 原型设计。"
         }
-      }
+      },
+      "identity": "disposable"
     },
     {
       "id": "ai-web",
@@ -323,7 +327,8 @@ window.JING_HISTORY = {
           "title": "Wegic.ai",
           "text": "AI 建站工具。我参与了高保真 UI 区块、动画、生成组件的持久化与动态加载，以及样式隔离。"
         }
-      }
+      },
+      "identity": "disposable"
     },
     {
       "id": "ai-slides",
@@ -353,7 +358,8 @@ window.JING_HISTORY = {
           "title": "Pi",
           "text": "AI 驱动的演示文稿与文档编辑器。我开发了块编辑、自适应列表、卡片和金字塔、连接线、拼图、图层管理以及移动端预览。"
         }
-      }
+      },
+      "identity": "disposable"
     },
     {
       "id": "language",
@@ -571,7 +577,8 @@ window.JING_HISTORY = {
           "title": "工作生涯",
           "text": "与他人共同创造的历史。四家雇主，多种创作工具。"
         }
-      }
+      },
+      "identity": "disposable"
     },
     {
       "id": "wonders",
@@ -590,7 +597,8 @@ window.JING_HISTORY = {
           "title": "万达信息",
           "text": "职业生涯的第一章：与后端工程师合作开发 Web 和移动端应用功能。"
         }
-      }
+      },
+      "identity": "disposable"
     },
     {
       "id": "gaoding",
@@ -615,7 +623,8 @@ window.JING_HISTORY = {
           "title": "稿定设计",
           "text": "浏览器中的图片与视频编辑，从媒体解码到交互式图层管理。"
         }
-      }
+      },
+      "identity": "disposable"
     },
     {
       "id": "gaoding-image",
@@ -641,7 +650,8 @@ window.JING_HISTORY = {
           "title": "图片编辑器",
           "text": "使用 libheif.js 解码 HEIC 图片，开发递归图层管理、拖拽、选择和重叠检测，并重构 Vue 3 组件。"
         }
-      }
+      },
+      "identity": "disposable"
     },
     {
       "id": "gaoding-video",
@@ -667,7 +677,8 @@ window.JING_HISTORY = {
           "title": "视频编辑器",
           "text": "MP4 关键帧解析，以及基于 XPlayer 的动画和滤镜渲染。"
         }
-      }
+      },
+      "identity": "disposable"
     },
     {
       "id": "jsdesign",
@@ -693,7 +704,8 @@ window.JING_HISTORY = {
           "title": "即时设计 JSDesign",
           "text": "在线协同 UI 设计编辑器。我参与白板、多模式交互、47+ 原型组件、SVG/GIF 性能优化和国际支付接入。"
         }
-      }
+      },
+      "identity": "disposable"
     },
     {
       "id": "pi-company",
@@ -708,7 +720,8 @@ window.JING_HISTORY = {
           "title": "Ziyouliangji",
           "text": "为 AI 驱动的演示文稿与文档编辑器 Pi 进行前端开发。"
         }
-      }
+      },
+      "identity": "disposable"
     },
     {
       "id": "pose",
@@ -740,6 +753,188 @@ window.JING_HISTORY = {
         "zh": {
           "title": "游戏展",
           "text": "我带着自己独立创作的游戏参加了游戏展。"
+        }
+      }
+    },
+    {
+      "id": "meritocracy",
+      "kind": "thought",
+      "title": "Fuck meritocracy.",
+      "x": -110,
+      "y": -335,
+      "text": "I do not need to outperform others to justify my existence.",
+      "i18n": {
+        "zh": {
+          "title": "优绩主义见鬼去吧。",
+          "text": "我不需要通过赢过别人，证明自己值得活着。"
+        }
+      }
+    },
+    {
+      "id": "ai-imagination",
+      "kind": "thought",
+      "title": "AI gives idiots the power to execute, not the imagination to create.",
+      "x": 110,
+      "y": -190,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "AI 让蠢货也拥有了执行力，但没能赋予他们想象力。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "code-identity",
+      "kind": "thought",
+      "title": "Code is my medium, not my identity.",
+      "x": -1800,
+      "y": 300,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "代码是我的表达媒介，而不是我的身份。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "useless",
+      "kind": "thought",
+      "title": "Not everything needs to be useful.",
+      "x": 1250,
+      "y": -100,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "不是所有东西都需要有用。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "not-resource",
+      "kind": "thought",
+      "title": "I am not a resource.",
+      "x": -650,
+      "y": -335,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "我不是一种资源。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "kpi",
+      "kind": "thought",
+      "title": "I refuse to turn my existence into a KPI.",
+      "x": -1600,
+      "y": 640,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "我拒绝把我的存在变成一项绩效指标。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "ambition-capital",
+      "kind": "thought",
+      "title": "Ambition doesn't have to serve capitalism.",
+      "x": -240,
+      "y": 520,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "野心不一定要为资本服务。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "meaningless",
+      "kind": "thought",
+      "title": "Let meaningless things remain meaningless.",
+      "x": 1300,
+      "y": 250,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "无意义的事情，就让它无意义。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "self-love",
+      "kind": "thought",
+      "title": "Never outsource the love you owe yourself.",
+      "x": 80,
+      "y": 1200,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "永远不要把爱自己的责任外包给别人。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "experience-world",
+      "kind": "thought",
+      "title": "I want to experience the world, not win it.",
+      "x": -300,
+      "y": 1390,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "我想体验这个世界，而不是赢得这个世界。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "individual-worth",
+      "kind": "thought",
+      "title": "Collective interests do not erase individual worth.",
+      "x": 1050,
+      "y": -450,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "集体利益不能抹杀个体的价值。",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "waste-time",
+      "kind": "thought",
+      "title": "What if the only purpose of a world was to waste time?",
+      "x": 650,
+      "y": 1080,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "如果一个世界存在的唯一目的，就是浪费时间呢？",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "interesting-human",
+      "kind": "thought",
+      "title": "I'd rather be an interesting human than a high-performing resource.",
+      "x": 1440,
+      "y": 600,
+      "text": "",
+      "i18n": {
+        "zh": {
+          "title": "我宁愿成为一个有趣的人，而不是一个优质的耗材。",
+          "text": ""
         }
       }
     }
@@ -988,6 +1183,71 @@ window.JING_HISTORY = {
     {
       "from": "language",
       "to": "writing-slowly",
+      "kind": "associated"
+    },
+    {
+      "from": "work",
+      "to": "meritocracy",
+      "kind": "associated"
+    },
+    {
+      "from": "imagination",
+      "to": "ai-imagination",
+      "kind": "associated"
+    },
+    {
+      "from": "coding",
+      "to": "code-identity",
+      "kind": "associated"
+    },
+    {
+      "from": "unmade",
+      "to": "useless",
+      "kind": "associated"
+    },
+    {
+      "from": "work",
+      "to": "not-resource",
+      "kind": "associated"
+    },
+    {
+      "from": "work",
+      "to": "kpi",
+      "kind": "associated"
+    },
+    {
+      "from": "ambition",
+      "to": "ambition-capital",
+      "kind": "associated"
+    },
+    {
+      "from": "useless",
+      "to": "meaningless",
+      "kind": "associated"
+    },
+    {
+      "from": "origin",
+      "to": "self-love",
+      "kind": "associated"
+    },
+    {
+      "from": "journeys",
+      "to": "experience-world",
+      "kind": "associated"
+    },
+    {
+      "from": "not-resource",
+      "to": "individual-worth",
+      "kind": "associated"
+    },
+    {
+      "from": "imagination",
+      "to": "waste-time",
+      "kind": "associated"
+    },
+    {
+      "from": "not-resource",
+      "to": "interesting-human",
       "kind": "associated"
     }
   ],

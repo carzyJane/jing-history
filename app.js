@@ -43,6 +43,11 @@ const ZH_UI = {
   "Private until you choose to share.": "在你选择分享之前，仅自己可见。",
   "Submitted for review.": "已提交审核。",
   "Could not submit. Your local fragment is safe.": "提交失败，你的本地碎片已保留。",
+  "Identity": "身份",
+  "Disposable labour": "耗材",
+  "Once used as a single-use consumable.": "曾作为一次性消耗材料被使用。",
+  "Independent Creator": "独立创作者",
+  "thought": "思想碎片",
   "origin": "起点",
   "intention": "动机",
   "artifact": "作品",
@@ -174,7 +179,18 @@ function draw(now){
     if(n.sx+radius<0||n.sx-radius>W||n.sy+radius<0||n.sy-radius>H)continue;
     const fusing=merging&&(n===merging.a||n===merging.b);
     ctx.globalAlpha=clamp(.84+.09*pulse+.05*n.energy,0,1)*(fusing?1-.40*clamp((now-merging.start)/480,0,1):1);
-    ctx.drawImage(glow,n.sx-radius,n.sy-radius,radius*2,radius*2);
+    if(n.kind==='thought'){
+      // The thought is a four-point star, not a professional/creative work circle.
+      const r=radius*.48;
+      ctx.drawImage(glow,n.sx-r,n.sy-r,r*2,r*2);
+      const a=(9+3*pulse+4*n.energy)*scale*n.sizeFactor;
+      const x=n.sx,y=n.sy,b=a*.23;
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(x,y-a);
+      ctx.quadraticCurveTo(x+b,y-b,x+a,y);
+      ctx.quadraticCurveTo(x+b,y+b,x,y+a);
+      ctx.quadraticCurveTo(x-b,y+b,x-a,y);
+      ctx.quadraticCurveTo(x-b,y-b,x,y-a);ctx.closePath();ctx.fill();
+    }else ctx.drawImage(glow,n.sx-radius,n.sy-radius,radius*2,radius*2);
   }
   if(nearMerge){const n=lookup(gesture.id);ctx.globalAlpha=.20;ctx.lineWidth=1;ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(n.sx,n.sy);ctx.lineTo(nearMerge.sx,nearMerge.sy);ctx.stroke()}
   ctx.globalAlpha=1;
@@ -215,7 +231,14 @@ function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefine
 function button(text,fn,cls='panelAction'){let b=el('button',text,cls);b.addEventListener('click',fn);return b}
 function safeURL(s){try{let u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}}
 const panel=$('#panel'),body=$('#panelBody');function show(){if(panel.hidden)focus=document.activeElement;pointer.inside=false;hover=null;panel.hidden=false;body.replaceChildren();$('#close').focus({preventScroll:true})}function closePanel(){selected=null;panelView=null;if(!panel.hidden){panel.hidden=true;if(focus&&focus.isConnected)focus.focus({preventScroll:true})}}
-function openNode(id,move=false){let n=lookup(id);if(!n)return;selected=owner(id);show();panelView=()=>openNode(id,false);const anchor=lookup(selected)||n;if(move){velocity={x:0,y:0};let z=clamp(cam.z,fitZoom*.8,fitZoom*1.12);target={x:anchor.x+(W>600?Math.min(400,W)*.24/z:0),y:anchor.y+(W<=600?H*.28/z:0),z}}body.append(el('div',[n.date,tr(n.kind),n.draft?tr('draft'):null].filter(Boolean).join(' / '),'meta'),el('h1',nodeTitle(n)));if(n.kind==='fusion'){renderFusion(n);return}if(nodeText(n))body.append(el('p',nodeText(n)));if(n.image&&(!n.shared&&n.kind!=='fragment')){const img=el('img');img.className='art';img.src=n.image;img.alt=n.imageAlt||nodeTitle(n);body.append(img)}if(n.author)body.append(el('p',`— ${n.author}`));appendLinks(body,n);appendAvailability(body,n);body.append(el('div',undefined,'sep'));if(owner(id)!==id)body.append(button(tr('back to fusion ↗'),()=>openNode(owner(id))));body.append(button(tr('fork this thought +'),()=>form(id)));if(n.kind==='fragment'&&!n.shared){if(api&&!n.submitted&&base.some(b=>b.id===n.parent))body.append(button(tr('submit for review ↗'),()=>submit(n)));body.append(button(tr('remove my fragment'),()=>{snapshot();if(owner(id)!==id){notify('Separate the fusion first.');return}nodes=nodes.filter(x=>x.id!==id);privateEdges=privateEdges.filter(e=>e.from!==id&&e.to!==id);save();closePanel()}))}}
+function openNode(id,move=false){let n=lookup(id);if(!n)return;selected=owner(id);show();panelView=()=>openNode(id,false);const anchor=lookup(selected)||n;if(move){velocity={x:0,y:0};let z=clamp(cam.z,fitZoom*.8,fitZoom*1.12);target={x:anchor.x+(W>600?Math.min(400,W)*.24/z:0),y:anchor.y+(W<=600?H*.28/z:0),z}}body.append(el('div',[n.date,tr(n.kind),n.draft?tr('draft'):null].filter(Boolean).join(' / '),'meta'),el('h1',nodeTitle(n)));if(n.kind==='fusion'){renderFusion(n);return}appendIdentity(body,n);if(nodeText(n))body.append(el('p',nodeText(n)));if(n.image&&(!n.shared&&n.kind!=='fragment')){const img=el('img');img.className='art';img.src=n.image;img.alt=n.imageAlt||nodeTitle(n);body.append(img)}if(n.author)body.append(el('p',`— ${n.author}`));appendLinks(body,n);appendAvailability(body,n);body.append(el('div',undefined,'sep'));if(owner(id)!==id)body.append(button(tr('back to fusion ↗'),()=>openNode(owner(id))));body.append(button(tr('fork this thought +'),()=>form(id)));if(n.kind==='fragment'&&!n.shared){if(api&&!n.submitted&&base.some(b=>b.id===n.parent))body.append(button(tr('submit for review ↗'),()=>submit(n)));body.append(button(tr('remove my fragment'),()=>{snapshot();if(owner(id)!==id){notify('Separate the fusion first.');return}nodes=nodes.filter(x=>x.id!==id);privateEdges=privateEdges.filter(e=>e.from!==id&&e.to!==id);save();closePanel()}))}}
+function appendIdentity(container,n){
+  if(n.identity==='disposable'){
+    container.append(el('div',`${tr('Identity')} · ${tr('Disposable labour')}`,'meta'),el('p',tr('Once used as a single-use consumable.')));
+  }else if(n.independent){
+    container.append(el('div',`${tr('Identity')} · ${tr('Independent Creator')}`,'meta'));
+  }
+}
 function appendAvailability(container,n){if(n.availability==='under-review')container.append(el('p',tr('Temporarily taken down for review.'),'workAvailability'));else if(n.linkPending)container.append(el('p',tr('Link to be added.'),'meta'))}
 function appendLinks(container,n){if(n.availability==='under-review')return;for(const link of n.links||[]){const url=safeURL(link.url);if(!url)continue;const a=el('a',`${tr(link.label||'Visit')} ↗`);a.href=url;a.target='_blank';a.rel='noopener noreferrer';container.append(a)}}
 function renderFusion(n){

@@ -60,3 +60,21 @@ for(const [id,url] of Object.entries({vocabulary:"https://wanglu-vocabulary.netl
 store['jing-history-language-v1']='zh';vm.runInContext(fs.readFileSync(path+'app.js','utf8').replace(/\}\)\(\);\s*$/, 'window.__openNode=openNode;})();'),C);selectors['#indexBtn'].onclick();const zhGroup=all(body).find(e=>e.className==='workIndexEntry'&&find(e,c=>c.textContent==='雅思学习'));assert(zhGroup);assert.deepEqual(all(zhGroup).filter(e=>e.tag==='a').map(a=>a.textContent),['王陆词汇训练室 ↗','词间奇遇 ↗','词伙慢慢来 ↗','换词雷达 ↗']);assert(find(zhGroup,e=>e.textContent==='独立开发'));console.log('PASS: one bilingual IELTS group, four named live links; individual canvas entries retained.');
 
 const zhGaoding=all(body).find(e=>e.className==='workIndexEntry'&&find(e,c=>c.textContent==='稿定设计'));assert(zhGaoding);assert.deepEqual(all(zhGaoding).filter(e=>e.tag==='a').map(a=>a.textContent),['图片编辑器 ↗','视频编辑器 ↗']);assert(find(zhGaoding,e=>e.className==='workIndexEmployment'&&e.textContent.includes('2021年5月 至 2022年4月')));console.log('PASS: one Gaoding group, bilingual editor links, one employment subtitle.');
+
+
+// Thought stars are bilingual catalog nodes; identity is restricted to relevant work.
+const thoughtStars=C.JING_HISTORY.nodes.filter(n=>n.kind==='thought');
+assert.equal(thoughtStars.length,13);
+assert(thoughtStars.every(n=>n.i18n.zh.title&&!n.links&&!n.identity));
+for(const id of ['work','visual-editors','motion','whiteboard','prototypes','pi-company','ai-web','ai-slides','wonders','gaoding','gaoding-image','gaoding-video','jsdesign']){
+  C.__openNode(id);
+  assert(find(body,e=>e.textContent==='身份 · 耗材'),id);
+  assert(find(body,e=>e.textContent==='曾作为一次性消耗材料被使用。'),id);
+}
+C.__openNode('vocabulary');assert(find(body,e=>e.textContent==='身份 · 独立创作者'));assert(!find(body,e=>e.textContent==='身份 · 耗材'));
+C.__openNode('meritocracy');assert(find(body,e=>e.textContent==='优绩主义见鬼去吧。'));assert(!find(body,e=>e.textContent==='身份 · 耗材'));
+frame(2); // Mock canvas executes the thought-star rendering path.
+store['jing-history-language-v1']='en';vm.runInContext(fs.readFileSync(path+'app.js','utf8').replace(/\}\)\(\);\s*$/, 'window.__openNode=openNode;})();'),C);
+C.__openNode('ai-web');assert(find(body,e=>e.textContent==='Identity · Disposable labour'));assert(find(body,e=>e.textContent==='Once used as a single-use consumable.'));
+C.__openNode('ai-imagination');assert(find(body,e=>e.textContent==='AI gives idiots the power to execute, not the imagination to create.'));
+console.log('PASS: 13 bilingual thought stars, professional and independent identities, unaffected work index.');

@@ -71,6 +71,12 @@ const ZH_UI = {
   "Change dialogue language": "切换网站语言",
   "Dialogue choices": "对话选项",
   "index ↗": "索引 ↗",
+  "works ↗": "作品 ↗",
+  "Senior Frontend Engineer": "高级前端工程师",
+  "Block Editors, Canvas & Collaborative Tools · AI Design Products": "块编辑器、Canvas 与协同工具 · AI 设计产品",
+  "Based in Asia · open to remote roles": "base 在亚洲 · 开放远程岗位",
+  "Professional editor work first, then independent creations.": "先是职业编辑器作品，然后是独立创作。",
+  "About Jing Luo": "关于 Jing Luo",
   "+ fragment": "+ 碎片",
   "Skip ↗": "跳过 ↗",
   "Website language": "网站语言",
@@ -83,12 +89,15 @@ let lang=languageMode==='auto'?browserLanguage():languageMode;
 const tr=s=>lang==='zh'?(ZH_UI[s]??s):s;
 function nodeTitle(n){if(n.kind==='fusion'&&n.title==='a new thought.')return tr(n.title);return n.i18n?.[lang]?.title??n.title}
 function nodeText(n){return n.i18n?.[lang]?.text??n.text}
+function nodeSummary(n){return n.i18n?.[lang]?.summary??n.summary??nodeText(n)}
 function localPeriod(s){if(lang!=='zh')return s;const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return s.replace(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})/g,(_,m,y)=>`${y}年${months.indexOf(m)+1}月`).replace(' – ',' 至 ')}
 let panelView=null, refreshDitan=null;
 function syncLanguageUI(){
   if(document.documentElement)document.documentElement.lang=lang==='zh'?'zh-CN':'en';
   for(const [id,txt] of [['#field','A living field of light. Open the index for direct work links.'],['#home','Return to origin'],['#ditanReplay','Talk to Ditan'],['#indexBtn','Open works index'],['.contactEmail','Email Jing'],['#undo','Undo'],['#reset','Reset view'],['#plant','Leave a fragment'],['#panel','Fragment details'],['#close','Close details'],['#ditanLang','Change dialogue language'],['#ditanChoices','Dialogue choices'],['#siteLanguage','Website language']])$(id)?.setAttribute('aria-label',tr(txt));
-  if($('#indexBtn'))$('#indexBtn').textContent=tr('index ↗');if($('#plant'))$('#plant').textContent=tr('+ fragment');
+  if($('#indexBtn'))$('#indexBtn').textContent=tr('works ↗');if($('#plant'))$('#plant').textContent=tr('+ fragment');
+  for(const [id,txt] of [['#heroRole','Senior Frontend Engineer'],['#heroFocus','Block Editors, Canvas & Collaborative Tools · AI Design Products'],['#heroRemote','Based in Asia · open to remote roles'],['#heroWorks','works ↗']]){const e=$(id);if(e)e.textContent=tr(txt)}
+  const hero=$('#hero');if(hero)hero.setAttribute('aria-label',tr('About Jing Luo'));
   const select=$('#siteLanguage');if(select){select.value=languageMode;const auto=$('#langAuto');if(auto)auto.textContent=`${tr('Auto')} · ${lang==='zh'?'中文':'EN'}`}
 }
 function setLanguage(mode){if(!['auto','zh','en'].includes(mode))return;languageMode=mode;try{localStorage.setItem(languageKey,mode)}catch{};const next=mode==='auto'?browserLanguage():mode;const changed=lang!==next;lang=next;syncLanguageUI();if(!changed)return;
@@ -264,8 +273,10 @@ function renderFusion(n){
 }
 function index(){
   selected=null;show();panelView=index;
-  const works=base.map(n=>({node:n,links:(n.links||[]).map(l=>({label:l.label,url:safeURL(l.url)})).filter(l=>l.url)})).filter(w=>w.links.length||w.node.availability==='under-review');
-  body.append(el('h1',tr('works.')));
+  // Professional editor work leads; independent creations follow.
+  const rank={'ai-slides':0,'jsdesign':1,'ai-web':2,'gaoding':3,'gaoding-image':3,'gaoding-video':3,'wonders':4,'pose':5,'fire-city':6,'subway-game':7};
+  const works=base.map(n=>({node:n,links:(n.links||[]).map(l=>({label:l.label,url:safeURL(l.url)})).filter(l=>l.url)})).filter(w=>w.links.length||w.node.availability==='under-review'||w.node.linkPending||w.node.id==='wonders').sort((a,b)=>(rank[a.node.id]??99)-(rank[b.node.id]??99));
+  body.append(el('h1',tr('works.')),el('p',tr('Professional editor work first, then independent creations.'),'workIndexIntro'));
   const list=el('div',undefined,'workIndex');
   const groups=data.indexGroups||[], renderedGroups=new Set();
   const workById=new Map(works.map(w=>[w.node.id,w]));
@@ -280,6 +291,8 @@ function index(){
       const employment=workById.get(group.parent)?.node.employment;
       if(employment?.role&&employment?.period)section.append(el('div',`${tr(employment.role)} · ${localPeriod(employment.period)}`,'workIndexEmployment'));
       else section.append(el('div',tr('Independently developed'),'workIndexIndependent'));
+      const groupSummary=group.i18n?.[lang]?.summary??group.summary;
+      if(groupSummary)section.append(el('p',groupSummary,'workIndexSummary'));
       const row=el('div',undefined,'workIndexLinks');
       for(const member of group.members){
         const work=workById.get(member.id);
@@ -298,13 +311,14 @@ function index(){
       if(node.employment?.role&&node.employment?.period)section.append(el('div',`${tr(node.employment.role)} · ${localPeriod(node.employment.period)}`,'workIndexEmployment'));
       else if(!node.employment)section.append(el('div',tr('Independently developed'),'workIndexIndependent'));
     };
-    if(unavailable){
-      section.append(el('div',nodeTitle(node),'workIndexTitle'));appendSubtitle();appendAvailability(section,node);
+    const appendSummary=()=>{const summary=nodeSummary(node);if(summary)section.append(el('p',summary,'workIndexSummary'))};
+    if(unavailable||!links.length){
+      section.append(el('div',nodeTitle(node),'workIndexTitle'));appendSubtitle();appendSummary();appendAvailability(section,node);
     }else if(links.length===1){
       const a=el('a',undefined,'workIndexMain');a.href=links[0].url;a.target='_blank';a.rel='noopener noreferrer';
-      a.append(el('span',nodeTitle(node)),el('span','↗','workIndexArrow'));section.append(a);appendSubtitle();
+      a.append(el('span',nodeTitle(node)),el('span','↗','workIndexArrow'));section.append(a);appendSubtitle();appendSummary();
     }else{
-      section.append(el('div',nodeTitle(node),'workIndexTitle'));appendSubtitle();
+      section.append(el('div',nodeTitle(node),'workIndexTitle'));appendSubtitle();appendSummary();
       const row=el('div',undefined,'workIndexLinks');
       for(const link of links){const a=el('a',`${tr(link.label||'Visit')} ↗`);a.href=link.url;a.target='_blank';a.rel='noopener noreferrer';row.append(a)}
       section.append(row);
@@ -315,7 +329,7 @@ function index(){
 }
 function form(parent){parent=lookup(parent)?.id||'origin';selected=parent;show();panelView=()=>form(parent);body.append(el('div',tr('A NEW BRANCH'),'meta'),el('h1',tr('what if?')));let f=el('form');function field(label,max,area=false){let l=el('label',label),i=el(area?'textarea':'input');i.maxLength=max;l.append(i);f.append(l);return i}let title=field(tr('Your thought'),80),text=field(tr('A little more (optional)'),500,true),author=field(tr('Name (optional)'),40),url=field(tr('Link (optional)'),500);title.required=true;let b=el('button',tr('plant a fragment +'),'panelAction');b.type='submit';f.append(b);f.addEventListener('submit',e=>{e.preventDefault();let t=title.value.trim(),u=url.value.trim();if(!t)return;if(u&&!safeURL(u)){notify('Use an http or https link.');return}snapshot();let p=lookup(parent)||lookup('origin'),id='private-'+(crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));let n={id,kind:'fragment',title:t,text:text.value.trim(),author:author.value.trim(),parent:p.id,x:p.x+200+Math.random()*140,y:p.y+140+Math.random()*120,links:u?[{label:'Visit',url:u}]:[]};init(n);nodes.push(n);save();openNode(id,true);notify('A fragment of your own.')});body.append(f,el('p',tr('Private until you choose to share.')))}
 async function submit(n){try{let r=await fetch('/api/fragments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:n.title,text:n.text||'',author:n.author||'',parent:n.parent,url:n.links?.[0]?.url||''})});if(!r.ok)throw Error();n.submitted=true;save();openNode(n.id);notify('Submitted for review.')}catch{notify('Could not submit. Your local fragment is safe.')}}
-$('#home').onclick=()=>{closePanel();cancelMotion();target=fit()};$('#reset').onclick=()=>{closePanel();cancelMotion();target=fit()};$('#indexBtn').onclick=index;$('#plant').onclick=()=>form(selected||'origin');$('#close').onclick=closePanel;$('#undo').onclick=undo;document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});$('#hint')?.remove();
+$('#home').onclick=()=>{closePanel();cancelMotion();target=fit()};$('#reset').onclick=()=>{closePanel();cancelMotion();target=fit()};$('#indexBtn').onclick=index;const heroWorks=$('#heroWorks');if(heroWorks)heroWorks.onclick=index;$('#plant').onclick=()=>form(selected||'origin');$('#close').onclick=closePanel;$('#undo').onclick=undo;document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});$('#hint')?.remove();
 if(!window.JING_STATIC_HOST&&location.protocol!=='file:')fetch('/api/fragments').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(!Array.isArray(d.fragments))return;api=true;for(const n of d.fragments){if(n&&typeof n.id==='string'&&typeof n.title==='string'&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&!lookup(n.id)){init(n);nodes.push(n)}}}).catch(()=>{});
 // First-person dialogue. The scene is intentionally separate from the graph state.
 function initDitan(){
@@ -343,7 +357,7 @@ function initDitan(){
     }
   };
   let scene='arrival',restoreFocus=null,open=false;
-  const background=['#field','header','footer','#panel'].map(s=>$(s)).filter(Boolean);
+  const background=['#field','header','footer','#panel','#hero'].map(s=>$(s)).filter(Boolean);
   function render(){
     const d=dialogue[lang][scene];intro.dataset.lang=lang;line.lang=lang;choices.lang=lang;
     langButton.textContent=lang==='zh'?'EN':'中文';skip.textContent=lang==='zh'?'跳过 ↗':'Skip ↗';

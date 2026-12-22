@@ -47,7 +47,7 @@ assert(subtitles.some(e=>e.textContent==='Frontend Development Engineer · Mar 2
 assert(subtitles.some(e=>e.textContent==='Frontend Engineer · Jul 2019 – Apr 2021'));
 console.log('PASS: five professional index subtitles, correct roles and dates, earliest chapter included.');
 
-const gameEntry=all(body).find(e=>(e.className||'').startsWith('workIndexEntry')&&find(e,c=>c.textContent==='活成这样子'));
+const gameEntry=all(body).find(e=>(e.className||'').startsWith('workIndexEntry')&&find(e,c=>c.textContent==='Live Like This'));
 assert(gameEntry&&!gameEntry.className.includes('workIndexUnavailable'));
 assert.deepEqual(all(gameEntry).filter(e=>e.tag==='a').map(a=>[a.textContent,a.href]),[['Play on itch.io ↗','https://jingjingl.itch.io/live-like-this'],['GitHub ↗','https://github.com/carzyJane/huocheng-zheyangzi']]);
 const indie=all(body).filter(e=>e.className==='workIndexIndependent');assert.equal(indie.length,4);assert(indie.every(e=>e.textContent==='Independently developed'));

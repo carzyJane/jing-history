@@ -304,7 +304,7 @@ function appendIdentity(container,n){
   }
 }
 function appendAvailability(container,n){if(n.availability==='under-review')container.append(el('p',tr('Temporarily taken down for review.'),'workAvailability'));else if(n.linkPending)container.append(el('p',tr('Link to be added.'),'meta'))}
-function appendLinks(container,n){if(n.availability==='under-review')return;for(const link of n.links||[]){const url=safeURL(link.url);if(!url)continue;const a=el('a',`${tr(link.label||'Visit')} ↗`);a.href=url;a.target='_blank';a.rel='noopener noreferrer';container.append(a)}}
+function appendLinks(container,n){for(const link of n.links||[]){const url=safeURL(link.url);if(!url)continue;const a=el('a',`${tr(link.label||'Visit')} ↗`);a.href=url;a.target='_blank';a.rel='noopener noreferrer';container.append(a)}}
 function renderFusion(n){
   const parts=leaves(n);body.append(el('p',parts.map(nodeTitle).join(' + '),'fusionEquation'));
   for(const work of matchedRecipes(n)){const section=el('div',undefined,'fusionPart');section.append(el('div',tr('A real creation'),'meta'),button(nodeTitle(work),()=>openNode(work.id,false),'fusionName'));if(nodeText(work))section.append(el('p',nodeText(work)));appendLinks(section,work);appendAvailability(section,work);body.append(section)}
@@ -354,6 +354,7 @@ function index(){
     const appendSummary=()=>{const summary=nodeSummary(node);if(summary)section.append(el('p',summary,'workIndexSummary'))};
     if(unavailable||!links.length){
       section.append(el('div',nodeTitle(node),'workIndexTitle'));appendSubtitle();appendSummary();appendAvailability(section,node);
+      if(links.length){const row=el('div',undefined,'workIndexLinks');for(const link of links){const a=el('a',`${tr(link.label||'Visit')} ↗`);a.href=link.url;a.target='_blank';a.rel='noopener noreferrer';row.append(a)}section.append(row)}
     }else if(links.length===1){
       const a=el('a',undefined,'workIndexMain');a.href=links[0].url;a.target='_blank';a.rel='noopener noreferrer';
       a.append(el('span',nodeTitle(node)),el('span','↗','workIndexArrow'));section.append(a);appendSubtitle();appendSummary();

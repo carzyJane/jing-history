@@ -534,7 +534,7 @@ window.JING_HISTORY = {
     {
       "id": "fire-city",
       "kind": "artifact",
-      "title": "活成这样子",
+      "title": "Live Like This",
       "x": -560,
       "y": 1040,
       "text": "An independent game combining fitness, life and code. Designed, illustrated, developed and launched in 14 days.",
@@ -549,7 +549,7 @@ window.JING_HISTORY = {
           "url": "https://github.com/carzyJane/huocheng-zheyangzi"
         }
       ],
-      "subtitle": "Live Like This / Independent game",
+      "subtitle": "Independent game",
       "date": "2026.08",
       "i18n": {
         "zh": {
@@ -563,7 +563,7 @@ window.JING_HISTORY = {
     {
       "id": "subway-game",
       "kind": "artifact",
-      "title": "末日地铁",
+      "title": "Doomsday Metro",
       "x": -1210,
       "y": -110,
       "text": "A game born from horror films and coding.",

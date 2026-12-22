@@ -19,6 +19,7 @@ const ZH_UI = {
   "Templates / Gaoding": "模板 / 稿定",
   "Editor (historical link)": "编辑器（历史链接）",
   "TapTap": "TapTap",
+  "Play on itch.io": "在 itch.io 游玩",
   "A real creation": "真实的创作",
   "Name this thought": "为这个念头命名",
   "What could these become together?": "它们结合在一起，会变成什么？",

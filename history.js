@@ -538,8 +538,12 @@ window.JING_HISTORY = {
       "x": -560,
       "y": 1040,
       "text": "An independent game combining fitness, life and code. Designed, illustrated, developed and launched in 14 days.",
-      "summary": "Independent game combining fitness, life and code — designed, illustrated, developed and launched in 14 days. Temporarily taken down for review.",
+      "summary": "Independent game combining fitness, life and code — designed, illustrated, developed and launched in 14 days. English browser demo now playable on itch.io for AI Browser Game Jam 6.",
       "links": [
+        {
+          "label": "Play on itch.io",
+          "url": "https://jingjingl.itch.io/live-like-this"
+        },
         {
           "label": "GitHub",
           "url": "https://github.com/carzyJane/huocheng-zheyangzi"
@@ -551,10 +555,9 @@ window.JING_HISTORY = {
         "zh": {
           "title": "活成这样子",
           "text": "结合健身、生活与代码的独立游戏。游戏在 14 天内完成设计、绘制、开发并上线。",
-          "summary": "结合健身、生活与代码的独立游戏——14 天内完成设计、绘制、开发与上线。因审核暂时下架。"
+          "summary": "结合健身、生活与代码的独立游戏——14 天内完成设计、绘制、开发与上线。英文浏览器 demo 已上线 itch.io，参加 AI Browser Game Jam 6。"
         }
       },
-      "availability": "under-review",
       "independent": true
     },
     {

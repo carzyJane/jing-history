@@ -18,7 +18,7 @@ C.__openNode('vocabulary');assert.equal(find(body,e=>e.tag==='a'&&e.textContent=
 vm.runInContext(fs.readFileSync(path+'app.js','utf8').replace(/\}\)\(\);\s*$/, 'window.__openNode=openNode;})();'),C);frame(10);C.__openNode(state().clusters[0].id);assert.equal(find(body,e=>e.placeholder==='What could these become together?').value,'Build something to understand it.');
 console.log('PASS: drag proximity + animated merge completion, naming/note, split/undo, work link, reload persistence. Mock canvas/DOM only.');
 // Restore known and unknown recipe combinations and inspect the actual rendered panels.
-const savedState=state();savedState.clusters=[{id:'fusion-fitness',kind:'fusion',title:'活成这样子',text:'',members:['training','coding'],x:0,y:0}];store['jing-history-v2.6']=JSON.stringify(savedState);vm.runInContext(fs.readFileSync(path+'app.js','utf8').replace(/\}\)\(\);\s*$/, 'window.__openNode=openNode;})();'),C);frame(10);C.__openNode(state().clusters[0].id);assert(find(body,e=>e.textContent==='A real creation'));assert(find(body,e=>e.textContent==='An independent game combining fitness, life and code. Designed, illustrated, developed and launched in 14 days.'));assert(find(body,e=>e.textContent==='Temporarily taken down for review.'));
+const savedState=state();savedState.clusters=[{id:'fusion-fitness',kind:'fusion',title:'活成这样子',text:'',members:['training','coding'],x:0,y:0}];store['jing-history-v2.6']=JSON.stringify(savedState);vm.runInContext(fs.readFileSync(path+'app.js','utf8').replace(/\}\)\(\);\s*$/, 'window.__openNode=openNode;})();'),C);frame(10);C.__openNode(state().clusters[0].id);assert(find(body,e=>e.textContent==='A real creation'));assert(find(body,e=>e.textContent==='An independent game combining fitness, life and code. Designed, illustrated, developed and launched in 14 days.'));assert(find(body,e=>e.tag==='a'&&e.href==='https://jingjingl.itch.io/live-like-this'));
 savedState.clusters=[{id:'fusion-horror',kind:'fusion',title:'末日地铁',text:'',members:['horror','coding'],x:0,y:0}];store['jing-history-v2.6']=JSON.stringify(savedState);vm.runInContext(fs.readFileSync(path+'app.js','utf8').replace(/\}\)\(\);\s*$/, 'window.__openNode=openNode;})();'),C);frame(10);C.__openNode(state().clusters[0].id);assert(find(body,e=>e.textContent==='A game born from horror films and coding.'));assert.equal(find(body,e=>e.tag==='a'&&e.href==='https://www.taptap.cn/app/887892').href,'https://www.taptap.cn/app/887892');C.__openNode('subway-game');assert(find(body,e=>e.tag==='a'&&e.href==='https://www.taptap.cn/app/887892'));console.log('PASS: both known recipes; TapTap link accessible from fusion and artifact.');
 
 selectors['#indexBtn'].onclick();
@@ -47,12 +47,11 @@ assert(subtitles.some(e=>e.textContent==='Frontend Development Engineer · Mar 2
 assert(subtitles.some(e=>e.textContent==='Frontend Engineer · Jul 2019 – Apr 2021'));
 console.log('PASS: five professional index subtitles, correct roles and dates, earliest chapter included.');
 
-const disabled=all(body).find(e=>e.className==='workIndexEntry workIndexUnavailable');
-assert(disabled&&find(disabled,e=>e.textContent==='活成这样子'));
-assert(find(disabled,e=>e.textContent==='Temporarily taken down for review.'));
-assert.deepEqual(all(disabled).filter(e=>e.tag==='a').map(a=>[a.textContent,a.href]),[['GitHub ↗','https://github.com/carzyJane/huocheng-zheyangzi']]);assert(!all(disabled).some(e=>e.tag==='button'));
+const gameEntry=all(body).find(e=>(e.className||'').startsWith('workIndexEntry')&&find(e,c=>c.textContent==='活成这样子'));
+assert(gameEntry&&!gameEntry.className.includes('workIndexUnavailable'));
+assert.deepEqual(all(gameEntry).filter(e=>e.tag==='a').map(a=>[a.textContent,a.href]),[['Play on itch.io ↗','https://jingjingl.itch.io/live-like-this'],['GitHub ↗','https://github.com/carzyJane/huocheng-zheyangzi']]);
 const indie=all(body).filter(e=>e.className==='workIndexIndependent');assert.equal(indie.length,4);assert(indie.every(e=>e.textContent==='Independently developed'));
-console.log('PASS: unavailable indie game keeps review note with GitHub source link; four independent-work subtitles.');
+console.log('PASS: indie game entry links itch.io demo first, GitHub second; four independent-work subtitles.');
 
 const gdGroup=all(body).find(e=>e.className==='workIndexEntry'&&find(e,c=>c.textContent==='Gaoding Design'));assert(gdGroup);assert.deepEqual(all(gdGroup).filter(e=>e.tag==='a').map(a=>a.textContent),['Image Editor ↗','Video Editor ↗']);assert(find(gdGroup,e=>e.className==='workIndexEmployment'&&e.textContent==='Frontend Engineer · May 2021 – Apr 2022'));assert(!find(gdGroup,e=>e.className==='workIndexIndependent'));
 const groupEntry=all(body).find(e=>e.className==='workIndexEntry'&&find(e,c=>c.textContent==='IELTS Learning'));

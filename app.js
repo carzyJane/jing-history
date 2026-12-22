@@ -168,11 +168,50 @@ tc.shadowColor='rgba(255,255,255,.95)';tc.shadowBlur=10;paintThoughtStar();tc.re
 // A single composited label, rather than rasterizing type every animation frame.
 const label=document.createElement('div');label.className='light-label';label.setAttribute('aria-hidden','true');document.body.append(label);
 let labelNode=null,labelOpacity=0;
+// Ghost hero: rests submerged (opacity .08, blurred), surfaces with a water
+// ripple while hovered, focused, or the canvas is being dragged; sinks the
+// moment the pointer leaves. Driven from the existing draw loop, and idle
+// frames write nothing once settled.
+const heroEl=$('#hero'),heroNoise=$('#heroNoise'),heroDisp=$('#heroDisp');
+let heroReveal=0,heroHover=false,heroFocus=false,heroApplied=-1;
+function heroTarget(){return !heroEl.inert&&(heroHover||heroFocus||(gesture&&gesture.moved))?1:0}
+function updateHero(now){
+  if(!heroEl)return;
+  if(reduced.matches){if(heroApplied!==2){heroApplied=2;heroEl.style.opacity='1';heroEl.style.filter='none'}return}
+  const target=heroTarget();
+  const vel=clamp(Math.hypot(velocity.x,velocity.y)*cam.z/24,0,1);
+  if(Math.abs(target-heroReveal)<.001&&vel<.01){
+    if(heroApplied!==target){heroReveal=target;heroApplied=target;const e=target;heroEl.style.opacity=(.08+.92*e).toFixed(3);heroEl.style.filter=`url(#heroWater) blur(${((1-e)*3.4).toFixed(2)}px)`;heroDisp?.setAttribute('scale','0')}
+    return;
+  }
+  heroApplied=-1;
+  heroReveal+=(target-heroReveal)*(target>heroReveal?.05:.03);
+  if(Math.abs(target-heroReveal)<.001)heroReveal=target;
+  const ease=heroReveal*heroReveal*(3-2*heroReveal),t=now/1000;
+  heroEl.style.opacity=(.08+.92*ease).toFixed(3);
+  heroEl.style.filter=`url(#heroWater) blur(${((1-ease)*3.4).toFixed(2)}px)`;
+  heroDisp?.setAttribute('scale',(Math.sin(clamp(heroReveal,0,1)*Math.PI)*10+vel*7*(1-ease*.5)).toFixed(2));
+  heroNoise?.setAttribute('baseFrequency',`${(0.004+0.002*Math.sin(t*.5)).toFixed(5)} ${(0.009+0.003*Math.cos(t*.4)).toFixed(5)}`);
+}
+if(heroEl){
+  document.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch'&&!gesture){heroHover=false;return}
+    const r=heroEl.getBoundingClientRect();
+    heroHover=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+  },{passive:true});
+  document.addEventListener('pointerup',e=>{if(e.pointerType==='touch')heroHover=false},{passive:true});
+  document.addEventListener('pointercancel',()=>{heroHover=false},{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>{heroHover=false});
+  heroEl.addEventListener('focusin',()=>{heroFocus=true});
+  heroEl.addEventListener('focusout',e=>{if(!heroEl.contains(e.relatedTarget))heroFocus=false});
+  reduced.addEventListener?.('change',()=>{heroApplied=-1});
+}
 function draw(now){
   frame=requestAnimationFrame(draw);const dt=Math.min((now-last||16.67)/16.67,3);last=now;
   const quiet=reduced.matches,t=quiet?0:now/1000;
   if(target){const a=quiet?1:1-Math.pow(.92,dt);cam.x=mix(cam.x,target.x,a);cam.y=mix(cam.y,target.y,a);cam.z=mix(cam.z,target.z,a);if(Math.abs(cam.x-target.x)+Math.abs(cam.y-target.y)+Math.abs(cam.z-target.z)<.02){cam={...target};target=null}}
   else if(!gesture&&!quiet){cam.x+=velocity.x*dt;cam.y+=velocity.y*dt;velocity.x*=Math.pow(.86,dt);velocity.y*=Math.pow(.86,dt)}
+  updateHero(now);
   ctx.setTransform(D,0,0,D,0,0);ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
   for(const n of nodes){const a=quiet||gesture?.id===n.id?0:5+n.seed*9;const ox=Math.sin(t*(.10+n.seed*.06)+n.phase)*a,oy=Math.cos(t*(.08+n.seed*.07)+n.phase*1.7)*a*.8;n.px=n.x+ox;n.py=n.y+oy;n.sx=(n.px-cam.x)*cam.z+W/2;n.sy=(n.py-cam.y)*cam.z+H/2}
   const visible=visibleNodes();let completedMerge=null;

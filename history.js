@@ -5,9 +5,11 @@ window.JING_HISTORY = {
     {
       "id": "ielts-learning",
       "title": "IELTS Learning",
+      "summary": "Four independently built study tools for vocabulary, reading, writing and paraphrase recognition.",
       "i18n": {
         "zh": {
-          "title": "雅思学习"
+          "title": "雅思学习",
+          "summary": "独立开发的四款学习工具，覆盖词汇、阅读、写作与同义替换识别。"
         }
       },
       "members": [
@@ -48,9 +50,11 @@ window.JING_HISTORY = {
     {
       "id": "gaoding-projects",
       "title": "Gaoding Design",
+      "summary": "Browser-based image and video editors: HEIC decoding with libheif.js, recursive layer management with drag-and-drop and overlap detection, Vue 3 component refactoring, and MP4 keyframe parsing with XPlayer animation and filter rendering.",
       "i18n": {
         "zh": {
-          "title": "稿定设计"
+          "title": "稿定设计",
+          "summary": "浏览器图片与视频编辑器：使用 libheif.js 解码 HEIC、递归图层管理与拖拽/重叠检测、Vue 3 组件重构，以及 MP4 关键帧解析与 XPlayer 动画/滤镜渲染。"
         }
       },
       "parent": "gaoding",
@@ -310,6 +314,7 @@ window.JING_HISTORY = {
       "x": -760,
       "y": -1000,
       "text": "AI website builder. My contributions: high-fidelity UI blocks, animations, generated component persistence and dynamic loading, and style isolation.",
+      "summary": "AI website builder, built during the JSDesign period. High-fidelity UI blocks and complex animations, generated-component persistence and dynamic loading, and style isolation between edited components.",
       "date": "2024.03–2024.08",
       "links": [
         {
@@ -325,7 +330,8 @@ window.JING_HISTORY = {
       "i18n": {
         "zh": {
           "title": "Wegic.ai",
-          "text": "AI 建站工具。我参与了高保真 UI 区块、动画、生成组件的持久化与动态加载，以及样式隔离。"
+          "text": "AI 建站工具。我参与了高保真 UI 区块、动画、生成组件的持久化与动态加载，以及样式隔离。",
+          "summary": "AI 建站工具，开发于即时设计任职期间。高保真 UI 区块与复杂动画、生成组件的持久化与动态加载，以及编辑组件间的样式隔离。"
         }
       },
       "identity": "disposable"
@@ -337,6 +343,7 @@ window.JING_HISTORY = {
       "x": -370,
       "y": -1070,
       "text": "AI-powered presentation and document editor. I developed block-based editing, adaptive lists, cards and pyramids, connectors, jigsaw and layer management, and mobile previews.",
+      "summary": "AI presentation and document editor. Built block-based editing with React, TypeScript, Tiptap and ProseMirror: adaptive list, card and pyramid components, connector tools, hierarchical layer management and mobile previews.",
       "date": "2025.03–2026.08",
       "links": [
         {
@@ -356,7 +363,8 @@ window.JING_HISTORY = {
       "i18n": {
         "zh": {
           "title": "Pi",
-          "text": "AI 驱动的演示文稿与文档编辑器。我开发了块编辑、自适应列表、卡片和金字塔、连接线、拼图、图层管理以及移动端预览。"
+          "text": "AI 驱动的演示文稿与文档编辑器。我开发了块编辑、自适应列表、卡片和金字塔、连接线、拼图、图层管理以及移动端预览。",
+          "summary": "AI 演示文稿与文档编辑器。使用 React、TypeScript、Tiptap 与 ProseMirror 开发块编辑：自适应列表、卡片与金字塔组件、连接线工具、层级图层管理与移动端预览。"
         }
       },
       "identity": "disposable"
@@ -529,14 +537,16 @@ window.JING_HISTORY = {
       "title": "活成这样子",
       "x": -560,
       "y": 1040,
-      "text": "An independent game combining fitness, life and code. Designed, illustrated, developed and launched in 14 days; reached 10,000 players within two months, according to my CV.",
+      "text": "An independent game combining fitness, life and code. Designed, illustrated, developed and launched in 14 days.",
+      "summary": "Independent game combining fitness, life and code — designed, illustrated, developed and launched in 14 days. Temporarily taken down for review.",
       "links": [],
       "subtitle": "Live Like This / Independent game",
       "date": "2026.08",
       "i18n": {
         "zh": {
           "title": "活成这样子",
-          "text": "结合健身、生活与代码的独立游戏。根据我的简历，游戏在 14 天内完成设计、绘制、开发并上线，两个月内获得 10,000 名玩家。"
+          "text": "结合健身、生活与代码的独立游戏。游戏在 14 天内完成设计、绘制、开发并上线。",
+          "summary": "结合健身、生活与代码的独立游戏——14 天内完成设计、绘制、开发与上线。因审核暂时下架。"
         }
       },
       "availability": "under-review",
@@ -549,6 +559,7 @@ window.JING_HISTORY = {
       "x": -1210,
       "y": -110,
       "text": "A game born from horror films and coding.",
+      "summary": "Independent game born from horror films and coding, published on TapTap.",
       "links": [
         {
           "label": "TapTap",
@@ -559,7 +570,8 @@ window.JING_HISTORY = {
       "i18n": {
         "zh": {
           "title": "末日地铁",
-          "text": "由恐怖电影与代码碰撞而生的游戏。"
+          "text": "由恐怖电影与代码碰撞而生的游戏。",
+          "summary": "由恐怖电影与代码碰撞而生的独立游戏，已发布于 TapTap。"
         }
       },
       "independent": true
@@ -587,6 +599,7 @@ window.JING_HISTORY = {
       "x": -500,
       "y": -1420,
       "text": "My first professional chapter: building web and mobile application features with backend engineers.",
+      "summary": "First professional chapter: web and mobile application features built with backend engineers.",
       "date": "2019.07–2021.04",
       "employment": {
         "role": "Frontend Engineer",
@@ -595,7 +608,8 @@ window.JING_HISTORY = {
       "i18n": {
         "zh": {
           "title": "万达信息",
-          "text": "职业生涯的第一章：与后端工程师合作开发 Web 和移动端应用功能。"
+          "text": "职业生涯的第一章：与后端工程师合作开发 Web 和移动端应用功能。",
+          "summary": "职业生涯的第一章：与后端工程师合作开发 Web 与移动端应用功能。"
         }
       },
       "identity": "disposable"
@@ -687,6 +701,7 @@ window.JING_HISTORY = {
       "x": -1450,
       "y": -1150,
       "text": "Collaborative UI design editor. I contributed to the whiteboard, multi-mode interactions, 47+ prototype widgets, SVG/GIF performance and international payment integration.",
+      "summary": "Collaborative UI design editor. Built whiteboard and multi-mode editing tools — connectors, control points, drawing and node search — plus 47+ prototype widgets; profiled SVG rendering to lift GIF animation from ~5 to 60 FPS, and integrated international payments.",
       "date": "2022.05–2024.08",
       "subtitle": "Professional contribution / JSDesign",
       "links": [
@@ -702,7 +717,8 @@ window.JING_HISTORY = {
       "i18n": {
         "zh": {
           "title": "即时设计 JSDesign",
-          "text": "在线协同 UI 设计编辑器。我参与白板、多模式交互、47+ 原型组件、SVG/GIF 性能优化和国际支付接入。"
+          "text": "在线协同 UI 设计编辑器。我参与白板、多模式交互、47+ 原型组件、SVG/GIF 性能优化和国际支付接入。",
+          "summary": "在线协同 UI 设计编辑器。开发白板与多模式编辑工具（连接线、控制点、绘画、节点查找）与 47+ 原型组件；通过 SVG 渲染性能分析将 GIF 动画从约 5 FPS 提升至 60 FPS，并接入国际支付。"
         }
       },
       "identity": "disposable"
@@ -730,6 +746,7 @@ window.JING_HISTORY = {
       "x": -125,
       "y": -1150,
       "text": "Independent pose visualisation project: skeleton overlays, joint markers, movement trajectories and interactive training feedback using Canvas/SVG.",
+      "summary": "Independent pose-visualisation project: skeleton overlays, joint markers, movement trajectories and interactive training feedback in Canvas/SVG. Reached 10,000 players within two months.",
       "date": "2023.08–2024.03",
       "subtitle": "Independent project",
       "links": [],
@@ -737,7 +754,8 @@ window.JING_HISTORY = {
       "i18n": {
         "zh": {
           "title": "AI Fitness",
-          "text": "独立人体姿态可视化项目：使用 Canvas/SVG 展示骨架、关节点、运动轨迹和交互式训练反馈。"
+          "text": "独立人体姿态可视化项目：使用 Canvas/SVG 展示骨架、关节点、运动轨迹和交互式训练反馈。",
+          "summary": "独立人体姿态可视化项目：Canvas/SVG 骨架叠加、关节点、运动轨迹与交互式训练反馈。两个月内获得 10,000 名玩家。"
         }
       },
       "independent": true

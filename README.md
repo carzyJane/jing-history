@@ -48,7 +48,10 @@ Visitor fragments and fusions are local to the browser on the static site. Cross
 
 ## Contact
 
-[yijingluoxuan@gmail.com](mailto:yijingluoxuan@gmail.com)
+Jing Luo — Senior Frontend Engineer (block editors, Canvas and collaborative tools, AI design products). Based in Asia, open to remote roles.
+
+- [yijingluoxuan@gmail.com](mailto:yijingluoxuan@gmail.com)
+- [GitHub](https://github.com/carzyJane)
 
 ## Language
 

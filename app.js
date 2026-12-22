@@ -72,6 +72,7 @@ const ZH_UI = {
   "Dialogue choices": "对话选项",
   "index ↗": "索引 ↗",
   "works ↗": "作品 ↗",
+  "email ↗": "邮箱 ↗",
   "Senior Frontend Engineer": "高级前端工程师",
   "Block Editors, Canvas & Collaborative Tools · AI Design Products": "块编辑器、Canvas 与协同工具 · AI 设计产品",
   "Based in Asia · open to remote roles": "base 在亚洲 · 开放远程岗位",
@@ -96,7 +97,7 @@ function syncLanguageUI(){
   if(document.documentElement)document.documentElement.lang=lang==='zh'?'zh-CN':'en';
   for(const [id,txt] of [['#field','A living field of light. Open the index for direct work links.'],['#home','Return to origin'],['#ditanReplay','Talk to Ditan'],['#indexBtn','Open works index'],['.contactEmail','Email Jing'],['#undo','Undo'],['#reset','Reset view'],['#plant','Leave a fragment'],['#panel','Fragment details'],['#close','Close details'],['#ditanLang','Change dialogue language'],['#ditanChoices','Dialogue choices'],['#siteLanguage','Website language']])$(id)?.setAttribute('aria-label',tr(txt));
   if($('#indexBtn'))$('#indexBtn').textContent=tr('works ↗');if($('#plant'))$('#plant').textContent=tr('+ fragment');
-  for(const [id,txt] of [['#heroRole','Senior Frontend Engineer'],['#heroFocus','Block Editors, Canvas & Collaborative Tools · AI Design Products'],['#heroRemote','Based in Asia · open to remote roles'],['#heroWorks','works ↗']]){const e=$(id);if(e)e.textContent=tr(txt)}
+  for(const [id,txt] of [['#heroRole','Senior Frontend Engineer'],['#heroFocus','Block Editors, Canvas & Collaborative Tools · AI Design Products'],['#heroRemote','Based in Asia · open to remote roles'],['#heroWorks','works ↗'],['#heroEmail','email ↗']]){const e=$(id);if(e)e.textContent=tr(txt)}
   const hero=$('#hero');if(hero)hero.setAttribute('aria-label',tr('About Jing Luo'));
   const select=$('#siteLanguage');if(select){select.value=languageMode;const auto=$('#langAuto');if(auto)auto.textContent=`${tr('Auto')} · ${lang==='zh'?'中文':'EN'}`}
 }

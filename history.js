@@ -539,7 +539,12 @@ window.JING_HISTORY = {
       "y": 1040,
       "text": "An independent game combining fitness, life and code. Designed, illustrated, developed and launched in 14 days.",
       "summary": "Independent game combining fitness, life and code — designed, illustrated, developed and launched in 14 days. Temporarily taken down for review.",
-      "links": [],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/carzyJane/huocheng-zheyangzi"
+        }
+      ],
       "subtitle": "Live Like This / Independent game",
       "date": "2026.08",
       "i18n": {

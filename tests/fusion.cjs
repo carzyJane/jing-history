@@ -50,9 +50,9 @@ console.log('PASS: five professional index subtitles, correct roles and dates, e
 const disabled=all(body).find(e=>e.className==='workIndexEntry workIndexUnavailable');
 assert(disabled&&find(disabled,e=>e.textContent==='活成这样子'));
 assert(find(disabled,e=>e.textContent==='Temporarily taken down for review.'));
-assert(!all(disabled).some(e=>e.tag==='a'||e.tag==='button'));
+assert.deepEqual(all(disabled).filter(e=>e.tag==='a').map(a=>[a.textContent,a.href]),[['GitHub ↗','https://github.com/carzyJane/huocheng-zheyangzi']]);assert(!all(disabled).some(e=>e.tag==='button'));
 const indie=all(body).filter(e=>e.className==='workIndexIndependent');assert.equal(indie.length,4);assert(indie.every(e=>e.textContent==='Independently developed'));
-console.log('PASS: unavailable indie game appears as a non-interactive entry; four independent-work subtitles.');
+console.log('PASS: unavailable indie game keeps review note with GitHub source link; four independent-work subtitles.');
 
 const gdGroup=all(body).find(e=>e.className==='workIndexEntry'&&find(e,c=>c.textContent==='Gaoding Design'));assert(gdGroup);assert.deepEqual(all(gdGroup).filter(e=>e.tag==='a').map(a=>a.textContent),['Image Editor ↗','Video Editor ↗']);assert(find(gdGroup,e=>e.className==='workIndexEmployment'&&e.textContent==='Frontend Engineer · May 2021 – Apr 2022'));assert(!find(gdGroup,e=>e.className==='workIndexIndependent'));
 const groupEntry=all(body).find(e=>e.className==='workIndexEntry'&&find(e,c=>c.textContent==='IELTS Learning'));

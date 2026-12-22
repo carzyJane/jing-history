@@ -134,9 +134,7 @@ footer .actions{margin-left:auto}
 #hero .heroLinks button:hover,#hero .heroLinks button:focus-visible,#hero .heroLinks a:hover,#hero .heroLinks a:focus-visible{color:#fff;border-color:#eee}
 #panel .workIndexIntro{font-size:12px;color:#8f8f8f;margin:0 0 6px}
 #panel .workIndexSummary{font-size:13px;line-height:1.65;color:#a9a9a9;margin:8px 0 0;overflow-wrap:anywhere}
+/* Mobile: the job-facing layer does not appear at all; canvas art only. */
 @media(max-width:600px){
-  #hero{left:20px;top:78px;max-width:calc(100vw - 40px);padding:14px 16px 12px;margin:-14px 0 0 -16px}
-  #hero h1{font-size:29px}
-  #hero .heroFocus{font-size:13px}
-  #hero .heroSkills{display:none}
+  #hero{display:none}
 }

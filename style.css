@@ -122,7 +122,8 @@ footer .actions{margin-left:auto}
 #panel .workAvailability{font:400 11px/1.55 var(--sans);color:#929292;margin:5px 0 0;overflow-wrap:anywhere}
 
 /* Job-facing information layer: quiet type over the canvas, art untouched. */
-#hero{position:fixed;left:34px;top:96px;z-index:2;max-width:min(440px,calc(100vw - 68px));pointer-events:none;padding:18px 22px 16px;margin:-18px 0 0 -22px;background:radial-gradient(120% 130% at 18% 30%,rgba(0,0,0,.62),rgba(0,0,0,.28) 55%,transparent 78%);text-shadow:0 1px 14px rgba(0,0,0,.9)}
+#hero{position:fixed;left:34px;top:96px;z-index:2;max-width:min(440px,calc(100vw - 68px));pointer-events:none;padding:18px 22px 16px;margin:-18px 0 0 -22px;background:radial-gradient(120% 130% at 18% 30%,rgba(0,0,0,.62),rgba(0,0,0,.28) 55%,transparent 78%);text-shadow:0 1px 14px rgba(0,0,0,.9);opacity:.08;filter:url(#heroWater) blur(3.4px);will-change:opacity,filter}
+@media(prefers-reduced-motion:reduce){#hero{opacity:1!important;filter:none!important}}
 #hero .heroName{font:400 13px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#b9b9b9;margin:0 0 8px}
 #hero h1{font:400 clamp(30px,3.6vw,44px)/1.08 var(--serif);letter-spacing:-.03em;color:#f2f2f2;margin:0 0 10px}
 #hero .heroFocus{font:400 14px/1.6 var(--sans);color:#d6d6d6;margin:0 0 6px}
